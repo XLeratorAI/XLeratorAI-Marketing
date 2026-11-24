@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Community Garden | XLeratorAI</title>
+<meta name="description" content="Tell us your app idea. If it fits, we send you a short video and a working first look. Free. Then grow it with Farmhand, your guide.">
+<!-- Unlisted preview page for the XLeratorAI team. Not linked from the site and kept out of search engines until it is approved. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafbf9;
+    --card: #ffffff;
+    --soft: #eef7f3;
+    --cream: #f6f4ee;
+    --text: #1a2433;
+    --text-2: #4e5d73;
+    --muted: #6b7a90;
+    --green: #149668;
+    --green-dark: #0f7a54;
+    --blue: #1d63dc;
+    --line: #e2e8f0;
+    --line-green: #bfe3d4;
+    --shadow: 0 10px 28px rgba(26, 36, 51, 0.08);
+    --r-lg: 16px;
+    --r-pill: 999px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+
+  header { background: #fff; border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .logo { font-weight: 800; font-size: 1.3rem; letter-spacing: -0.03em; color: var(--blue); }
+  .logo span { color: var(--green); }
+  .logo small { font-weight: 500; font-size: 0.8rem; color: var(--muted); margin-left: 10px; letter-spacing: 0; }
+
+  .btn { display: inline-block; padding: 14px 28px; border-radius: var(--r-pill); font-weight: 700; font-size: 1rem; transition: background .2s, transform .15s; }
+  .btn-go { background: var(--green); color: #fff; }
+  .btn-go:hover { background: var(--green-dark); transform: translateY(-1px); }
+  .btn-sm { padding: 10px 20px; font-size: 0.9rem; }
+  .btn-ghost { background: #fff; color: var(--blue); border: 1px solid #cbd5e1; }
+  .btn-ghost:hover { border-color: var(--blue); }
+
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; background: var(--soft); color: var(--green-dark); border: 1px solid var(--line-green); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 6px 14px; border-radius: var(--r-pill); margin-bottom: 18px; }
+  .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+
+  .hero { padding: 64px 0 72px; background-image: radial-gradient(#d5e2dc 1.25px, transparent 1.25px); background-size: 28px 28px; border-bottom: 1px solid var(--line); }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+  .hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.3rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.035em; margin-bottom: 20px; }
+  .hero h1 em { font-style: normal; color: var(--green); }
+  .lead { font-size: 1.12rem; color: var(--text-2); margin-bottom: 26px; max-width: 540px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+  .fine { font-size: .88rem; color: var(--muted); }
+  .hero-img { border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line-green); background: var(--soft); }
+  .caption { font-size: .85rem; color: var(--muted); text-align: center; margin-top: 10px; }
+
+  section { padding: 72px 0; }
+  .head { text-align: center; max-width: 660px; margin: 0 auto 44px; }
+  .head h2 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; margin-bottom: 12px; }
+  .head p { color: var(--text-2); font-size: 1.03rem; }
+
+  button.btn { font-family: inherit; cursor: pointer; }
+  /* video pop-up */
+  dialog#vdlg { border: 0; padding: 0; background: transparent; width: min(92vw, 800px); max-width: none; margin: auto; overflow: visible; }
+  dialog#vdlg::backdrop { background: rgba(15, 25, 40, .72); }
+  .vwin { background: #fff; border-radius: 18px; padding: 14px 14px 16px; box-shadow: 0 24px 70px rgba(0, 0, 0, .45); position: relative; }
+  .vclose { position: absolute; top: -14px; right: -14px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #fff; color: var(--text); font-size: 1.4rem; line-height: 1; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, .3); }
+  .vbox { position: relative; border-radius: 12px; overflow: hidden; background: #000; line-height: 0; }
+  .vbox video { width: 100%; height: auto; display: block; }
+  /* after the video ends, a transparent link sits over the "Get your free first look" button painted in the last frame */
+  .vlink { position: absolute; left: 26%; top: 58.5%; width: 48%; height: 13.5%; border-radius: 999px; cursor: pointer; }
+  .vlink:hover, .vlink:focus-visible { box-shadow: 0 0 0 4px rgba(29, 99, 220, .55); }
+  .vactions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+  .vactions .btn { padding: 11px 24px; font-size: .95rem; }
+  .vtx { margin: 10px 6px 0; font-size: .85rem; color: var(--text-2); }
+  .vtx summary { cursor: pointer; color: var(--muted); text-align: center; }
+  .vtx p { margin-top: 8px; }
+
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .num { width: 32px; height: 32px; border-radius: 50%; background: var(--green); color: #fff; font-weight: 700; font-size: .88rem; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+  .step h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+  .step p { font-size: .92rem; color: var(--text-2); }
+
+  .tiers-bg { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; align-items: stretch; }
+  .tier { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; display: flex; flex-direction: column; box-shadow: 0 2px 8px rgba(26,36,51,.04); position: relative; }
+  .tier.start { border: 2px solid var(--green); box-shadow: var(--shadow); }
+  .badge { position: absolute; top: -13px; right: 22px; background: var(--green); color: #fff; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 12px; border-radius: var(--r-pill); }
+  .tier h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+  .tag { font-size: .76rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .tier img { border-radius: 12px; border: 1px solid var(--line); background: var(--soft); margin-bottom: 14px; }
+  .price { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+  .price span { font-size: .95rem; font-weight: 500; color: var(--muted); }
+  .price-note { font-size: .88rem; color: var(--green-dark); font-weight: 600; margin: 4px 0 14px; min-height: 1.4em; }
+  .tier ul { list-style: none; margin-bottom: 8px; flex-grow: 1; border-top: 1px solid var(--line); padding-top: 16px; }
+  .tier li { display: flex; gap: 10px; font-size: .92rem; color: var(--text-2); margin-bottom: 10px; }
+  .tier li::before { content: "\2713"; color: var(--green); font-weight: 800; flex-shrink: 0; }
+  .tier-foot { font-size: .85rem; color: var(--muted); margin-top: 6px; }
+
+  .know { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 36px; max-width: 900px; margin: 0 auto; }
+  .know div { background: var(--soft); border: 1px solid var(--line-green); border-radius: 14px; padding: 20px 22px; }
+  .know strong { display: block; margin-bottom: 4px; }
+  .know p { font-size: .93rem; color: var(--text-2); }
+
+  .cta { background: var(--cream); border-top: 1px solid var(--line); text-align: center; padding: 72px 24px; }
+  .cta h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 12px; }
+  .cta p { color: var(--text-2); font-size: 1.05rem; max-width: 560px; margin: 0 auto 26px; }
+
+  footer { background: #fff; border-top: 1px solid var(--line); padding: 28px 0; font-size: .88rem; color: var(--muted); }
+  .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  .foot a:hover { color: var(--green-dark); text-decoration: underline; }
+
+  @media (max-width: 900px) {
+    .hero-grid, .tiers, .know { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .hero-img { max-width: 440px; margin: 0 auto; }
+    .logo small { display: none; }
+  }
+  @media (max-width: 560px) {
+    .steps { grid-template-columns: 1fr; }
+    section { padding: 52px 0; }
+    .hero { padding: 40px 0 52px; }
+    .btn { width: 100%; text-align: center; }
+    .btn-sm { width: auto; }
+    .hero-actions { flex-direction: column; align-items: stretch; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a href="#" class="logo">XLerator<span>AI</span><small>The AI Community Garden</small></a>
+    <a href="https://www.xleratorai.com/new-client" class="btn btn-go btn-sm">Get your free first look</a>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" style="padding-bottom:72px">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">The AI Community Garden</div>
+        <h1>Got an idea for an app? <em>See it working before you pay.</em></h1>
+        <p class="lead">Tell us what you have in mind. A person on our team looks at it, and if it fits, we email you a short video and a working first look of your app. No cost, no card.</p>
+        <div class="hero-actions">
+          <a href="https://www.xleratorai.com/new-client" class="btn btn-go">Get your free first look &rarr;</a>
+          <button type="button" class="btn btn-ghost" id="openvideo" aria-haspopup="dialog">&#9654;&nbsp; See how it works</button>
+        </div>
+        <p class="fine">Not every idea is a fit, and we will tell you honestly if yours is not.</p>
+      </div>
+      <div>
+        <div class="hero-img">
+          <img src="images/farmhand.jpg" width="1000" height="1094" alt="Farmhand, a friendly gardener holding a tablet beside a sign reading: A guided app builder for beginners. Follow simple steps, build your app, get guided support.">
+        </div>
+        <p class="caption">Meet Farmhand, your guide from first idea to a working app.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how">
+    <div class="wrap">
+      <div class="head">
+        <h2>How it works</h2>
+        <p>From a sentence of an idea to something you can click.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>Tell us your idea</h3><p>A short form: what it should do and who it is for.</p></div>
+        <div class="step"><div class="num">2</div><h3>We take a look</h3><p>A person on our team reviews it. If it is a fit, we get started.</p></div>
+        <div class="step"><div class="num">3</div><h3>Get your first look</h3><p>We email you a short video and a link to your app working with sample data.</p></div>
+        <div class="step"><div class="num">4</div><h3>Grow it with Farmhand</h3><p>Like it? Start a free 14-day trial. Farmhand asks the questions and you decide what changes. Not for you? We delete everything.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Where to grow -->
+  <section class="tiers-bg" id="plans">
+    <div class="wrap">
+      <div class="head">
+        <h2>Three places to grow</h2>
+        <p>Start in The Patch. Move up only when your idea is ready.</p>
+      </div>
+      <div class="tiers">
+        <div class="tier start">
+          <div class="badge">Start here</div>
+          <h3>The Patch</h3>
+          <div class="tag">For planting &amp; tinkering</div>
+          <img src="images/stage-patch.jpg" width="713" height="585" loading="lazy" alt="A young gardener planting a seed in The Patch">
+          <div class="price">$24 <span>/ month</span></div>
+          <div class="price-note">First 14 days free</div>
+          <ul>
+            <li>Up to 5 ideas, each a working app</li>
+            <li>Farmhand guides you step by step</li>
+            <li>You plus one helper can work on it</li>
+            <li>Invite people to try it and give you feedback</li>
+            <li>Sign-in required for you and your guests</li>
+            <li>Export your work any time</li>
+          </ul>
+          <p class="tier-foot">Runs in business hours and wakes up when you visit. Sample data only.</p>
+        </div>
+        <div class="tier">
+          <h3>The Greenhouse</h3>
+          <div class="tag">For testing with real use</div>
+          <img src="images/stage-greenhouse.jpg" width="712" height="585" loading="lazy" alt="A gardener tending a growing idea in The Greenhouse">
+          <div class="price">$119 <span>/ month</span></div>
+          <div class="price-note">&nbsp;</div>
+          <ul>
+            <li>Your own private space, not shared</li>
+            <li>Real data and sign-in for your team</li>
+            <li>Longer hours and more Farmhand time</li>
+            <li>Your Patch moves in with everything you built</li>
+          </ul>
+          <p class="tier-foot">When your idea is ready for daily use.</p>
+        </div>
+        <div class="tier">
+          <h3>The Farmers' Market</h3>
+          <div class="tag">For going live</div>
+          <img src="images/stage-market.jpg" width="713" height="585" loading="lazy" alt="A gardener at The Farmers' Market, ready for customers">
+          <div class="price">$339 <span>/ month</span></div>
+          <div class="price-note">Plus setup, from $1,500</div>
+          <ul>
+            <li>Everything in The Greenhouse</li>
+            <li>Your own web address, open to the public</li>
+            <li>Security and launch checklist done with you</li>
+            <li>Launch and feedback help from our team</li>
+            <li>About an hour of our time each month</li>
+          </ul>
+          <p class="tier-foot">When you are ready for real customers.</p>
+        </div>
+      </div>
+      <p class="caption" style="margin-top:22px">Need more in The Patch? Add more Farmhand time, hours or space any time.<br>Prices in US dollars. Launch pricing, and we will tell you before anything changes.</p>
+    </div>
+  </section>
+
+  <!-- Good to know -->
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <h2>Good to know</h2>
+      </div>
+      <div class="know">
+        <div><strong>The Patch is for ideas and sample data</strong><p>Please do not enter real customer, health, children's or payment information there. Real data starts in The Greenhouse.</p></div>
+        <div><strong>Private to you and your guests</strong><p>Everyone signs in. You choose who you invite, and you can remove them at any time.</p></div>
+        <div><strong>You own what you build</strong><p>Take your work with you whenever you like.</p></div>
+        <div><strong>You decide what changes</strong><p>Farmhand suggests, and nothing changes in your app until you say yes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final call -->
+  <section class="cta">
+    <h2>Ready to see your idea working?</h2>
+    <p>Tell us about it. If it fits, your first look comes by email, free.</p>
+    <a href="https://www.xleratorai.com/new-client" class="btn btn-go">Get your free first look &rarr;</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>&copy; 2026 XLeratorAI</span>
+    <span><a href="https://www.xleratorai.com/privacy">Privacy</a> &nbsp;&middot;&nbsp; <a href="https://www.xleratorai.com/contact">Contact</a> &nbsp;&middot;&nbsp; <a href="https://www.xleratorai.com/">xleratorai.com</a></span>
+  </div>
+</footer>
+
+<!-- Video pop-up: opens from "See how it works", closes with the X, Esc or a click outside -->
+<dialog id="vdlg" aria-label="How it works, a 20 second video">
+  <div class="vwin">
+    <button type="button" class="vclose" id="vclose" aria-label="Close the video">&times;</button>
+    <div class="vbox">
+      <video id="intro" controls playsinline preload="none" poster="media/intro-poster.jpg" width="1280" height="720">
+        <source src="media/intro.mp4" type="video/mp4">
+        Your browser cannot play this video. You can still get your free first look with the button below.
+      </video>
+      <a class="vlink" id="vlink" href="https://www.xleratorai.com/new-client" aria-label="Get your free first look" hidden></a>
+    </div>
+    <div class="vactions">
+      <a href="https://www.xleratorai.com/new-client" class="btn btn-go">Get your free first look &rarr;</a>
+      <button type="button" class="btn btn-ghost" id="replay" hidden>Watch again</button>
+    </div>
+    <details class="vtx">
+      <summary>Read what the video says</summary>
+      <p>Got an idea for an app? At XLeratorAI, you can see it working before you pay. Tell us your idea. If it fits, we send a short video and a working first look, free. Then grow it with Farmhand, your guide. Let's get started.</p>
+    </details>
+  </div>
+</dialog>
+
+<script>
+  (function () {
+    var dlg = document.getElementById('vdlg');
+    var v = document.getElementById('intro');
+    var link = document.getElementById('vlink');
+    var again = document.getElementById('replay');
+    var openBtn = document.getElementById('openvideo');
+    var scrollTarget = document.getElementById('how');
+    if (!dlg || !v || !openBtn) return;
+
+    // Older browsers without <dialog>: fall back to scrolling to the "How it works" steps.
+    if (typeof dlg.showModal !== 'function') {
+      openBtn.addEventListener('click', function () { if (scrollTarget) scrollTarget.scrollIntoView({ behavior: 'smooth' }); });
+      return;
+    }
+
+    function openVideo() {
+      v.currentTime = 0; link.hidden = true; again.hidden = true;
+      dlg.showModal();
+      var p = v.play(); if (p && p.catch) p.catch(function () { /* the viewer can press play */ });
+    }
+    function closeVideo() { v.pause(); dlg.close(); }
+
+    openBtn.addEventListener('click', openVideo);
+    document.getElementById('vclose').addEventListener('click', closeVideo);
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) closeVideo(); });   // click on the dark area outside
+    dlg.addEventListener('close', function () { v.pause(); openBtn.focus(); });
+
+    // When the video ends, make the button painted on its last frame a real link, and offer "Watch again".
+    v.addEventListener('ended', function () { link.hidden = false; again.hidden = false; });
+    v.addEventListener('play', function () { link.hidden = true; again.hidden = true; });
+    v.addEventListener('seeking', function () { link.hidden = true; });
+    again.addEventListener('click', function () { v.currentTime = 0; v.play(); });
+  })();
+</script>
+
+</body>
+</html>
