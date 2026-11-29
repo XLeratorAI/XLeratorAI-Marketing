@@ -1941,7 +1941,7 @@ body.v3-home {
 
 <div id="ncForm-wrap">
 <div class="nc-progress" aria-live="polite">
-<div class="nc-progress-top"><span id="ncStepLabel">Step 1 of 7</span><span id="ncStepName">About you</span></div>
+<div class="nc-progress-top"><span id="ncStepLabel">Step 1 of 3</span><span id="ncStepName">About you</span></div>
 <div class="nc-bar"><i id="ncBar"></i></div>
 </div>
 <div class="nc-draft" id="ncDraft" hidden><span>We saved your answers in this browser so a refresh will not lose them.</span><button type="button" class="nc-link" id="ncClear">Clear them</button></div>
@@ -1952,157 +1952,32 @@ body.v3-home {
 <!-- 1 ABOUT YOU -->
 <fieldset class="nc-step" data-step="1" data-name="About you">
 <legend>About you</legend>
-<p class="nc-help">So we know who to contact.</p>
+<p class="nc-help">So we know who to send your first look to.</p>
 <label class="nc-field"><span class="nc-label">Your full name</span><input type="text" name="yourName" autocomplete="name" maxlength="120"/><span class="nc-err" role="alert"></span></label>
 <label class="nc-field"><span class="nc-label">Your email</span><input type="email" name="email" autocomplete="email" maxlength="200"/><span class="nc-err" role="alert"></span></label>
-<div class="nc-row">
-<label class="nc-field"><span class="nc-label">Phone <small>(optional)</small></span><input type="tel" name="phone" autocomplete="tel" maxlength="40"/><span class="nc-err" role="alert"></span></label>
-<label class="nc-field"><span class="nc-label">Your role <small>(optional)</small></span><input type="text" name="role" placeholder="Owner, partner, founder" maxlength="80"/><span class="nc-err" role="alert"></span></label>
-</div>
+<label class="nc-field"><span class="nc-label">Business or company name <small>(optional)</small></span><input type="text" name="companyName" placeholder="If there is not one yet, leave this empty" maxlength="160" autocomplete="organization"/><span class="nc-err" role="alert"></span></label>
 </fieldset>
 
-<!-- 2 COMPANY -->
-<fieldset class="nc-step" data-step="2" data-name="Your company" hidden>
-<legend>Your company</legend>
-<p class="nc-help">The business that will own the app. If there is not one yet, that is fine.</p>
-<label class="nc-field"><span class="nc-label">Company legal name</span><input type="text" name="companyName" placeholder="For example: Jane Smith LLC" maxlength="160" autocomplete="organization"/><span class="nc-err" role="alert"></span></label>
-<div class="nc-warn nc-note care" id="ncLlcWarn" hidden>You chose LLC, but the name does not include “LLC”. Registered LLC names usually do. Check the spelling against your formation papers, or carry on if it is right.</div>
-<div class="nc-group" data-group="companyType"><span class="nc-label">What kind of company is it?</span>
-<div class="nc-choices">
-<label class="nc-choice"><input type="radio" name="companyType" value="llc"/><span>LLC</span></label>
-<label class="nc-choice"><input type="radio" name="companyType" value="corp"/><span>Corporation</span></label>
-<label class="nc-choice"><input type="radio" name="companyType" value="sole"/><span>Sole proprietor (just me, no company)</span></label>
-<label class="nc-choice"><input type="radio" name="companyType" value="partnership"/><span>Partnership</span></label>
-<label class="nc-choice"><input type="radio" name="companyType" value="not_formed"/><span>Not formed yet</span></label>
-<label class="nc-choice"><input type="radio" name="companyType" value="other"/><span>Something else</span></label>
-</div><span class="nc-err" role="alert"></span></div>
-<div class="nc-group" data-group="companyRegistered"><span class="nc-label">Is the company registered with your state?</span>
-<div class="nc-choices">
-<label class="nc-choice"><input type="radio" name="companyRegistered" value="yes"/><span>Yes</span></label>
-<label class="nc-choice"><input type="radio" name="companyRegistered" value="not_yet"/><span>Not yet</span></label>
-<label class="nc-choice"><input type="radio" name="companyRegistered" value="not_sure"/><span>Not sure</span></label>
-</div><span class="nc-err" role="alert"></span></div>
-<p class="nc-note" id="ncNotRegistered" hidden>That is fine. We do not file company paperwork ourselves, but we can point you to a service or to your accountant. Most customers form the company first so the web address and the app can be in its name.</p>
-<label class="nc-field"><span class="nc-label">State where it is registered <small>(if it is)</small></span>
-<select name="companyState"><option value="">Choose…</option><option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>District of Columbia</option><option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option><option>Outside the United States</option></select>
-<span class="nc-err" role="alert"></span></label>
-</fieldset>
-
-<!-- 3 NAME AND WEB ADDRESS -->
-<fieldset class="nc-step" data-step="3" data-name="Name and web address" hidden>
-<legend>Your app’s name and web address</legend>
-<p class="nc-help">The app and its web address can have a different name from your company.</p>
-<label class="nc-field"><span class="nc-label">What is the app or idea called?</span><input type="text" name="appName" placeholder="A working name is fine" maxlength="120"/><span class="nc-err" role="alert"></span></label>
-
-<div class="nc-group" data-group="domainChoice"><span class="nc-label">Do you have a web address (domain) for it?</span>
-<div class="nc-choices">
-<label class="nc-choice"><input type="radio" name="domainChoice" value="own"/><span>Yes, I already own it</span></label>
-<label class="nc-choice"><input type="radio" name="domainChoice" value="name_in_mind"/><span>Not yet, but I have a name in mind</span></label>
-<label class="nc-choice"><input type="radio" name="domainChoice" value="need_ideas"/><span>No, I need ideas</span></label>
-<label class="nc-choice"><input type="radio" name="domainChoice" value="not_sure"/><span>I am not sure what this is</span></label>
-</div><span class="nc-err" role="alert"></span></div>
-
-<div class="nc-panel" id="ncPanelOwn" hidden>
-<span class="nc-label">The web address you own</span>
-<div class="nc-inline"><input type="text" name="domainOwn" placeholder="mybusiness.com" autocomplete="off" inputmode="url" maxlength="253" aria-label="The web address you own"/><button type="button" class="nc-btn" data-check="own">Check it</button></div>
-<div id="ncResultOwn" aria-live="polite"></div>
-<span class="nc-err" id="ncErrOwn" role="alert"></span>
-<label class="nc-choice" id="ncAckWrap" hidden style="margin-top:12px"><input type="checkbox" name="domainAck"/><span>Carry on anyway. I will explain on the call.</span></label>
-</div>
-
-<div class="nc-panel" id="ncPanelName" hidden>
-<span class="nc-label">The name you have in mind</span>
-<div class="nc-inline"><input type="text" name="domainName0" placeholder="mybusiness.com" autocomplete="off" inputmode="url" maxlength="253" aria-label="Web address you have in mind"/><button type="button" class="nc-btn" data-check="name0">Check it</button></div>
-<div id="ncResultName0" aria-live="polite"></div>
-<div id="ncAlts"></div>
-<p style="margin:10px 0 0"><button type="button" class="nc-link" id="ncAddAlt">+ Add another name to check</button> <span aria-hidden="true">&nbsp;·&nbsp;</span> <button type="button" class="nc-link" id="ncOtherEndings">Try other endings (.net, .org…)</button></p>
-<div id="ncResultEndings" aria-live="polite"></div>
-<span class="nc-err" id="ncErrName" role="alert"></span>
-<label class="nc-choice" style="margin-top:12px"><input type="checkbox" name="domainLater"/><span>I will decide on the call<small>You can skip checking a name for now.</small></span></label>
-</div>
-
-<div class="nc-panel" id="ncPanelIdeas" hidden>
-<label class="nc-field" style="margin:0"><span class="nc-label">Any words you would like in the name? <small>(optional)</small></span><input type="text" name="domainWords" maxlength="200" placeholder="For example: rental, lens, landlord"/></label>
-</div>
-
-<div class="nc-group" data-group="registerPlan" id="ncRegisterWrap" hidden><span class="nc-label">Who will register the web address?</span>
-<div class="nc-choices">
-<label class="nc-choice"><input type="radio" name="registerPlan" value="self_cloudflare"/><span>I will, in my company’s name <small>Recommended: register at Cloudflare in a company account with two-factor sign-in, then add us as a member so we can set it up. It costs the registry price, typically around $10 to $15 a year for a .com.</small></span></label>
-<label class="nc-choice"><input type="radio" name="registerPlan" value="help"/><span>I would like help doing it</span></label>
-<label class="nc-choice"><input type="radio" name="registerPlan" value="not_sure"/><span>I am not sure</span></label>
-</div><span class="nc-err" role="alert"></span></div>
-</fieldset>
-
-<!-- 4 THE IDEA -->
-<fieldset class="nc-step" data-step="4" data-name="The idea" hidden>
-<legend>The idea</legend>
+<!-- 2 THE IDEA -->
+<fieldset class="nc-step" data-step="2" data-name="Your idea" hidden>
+<legend>Your idea</legend>
 <p class="nc-help">Plain words are best.</p>
+<label class="nc-field"><span class="nc-label">What is the app or idea called?</span><input type="text" name="appName" placeholder="A working name is fine" maxlength="120"/><span class="nc-err" role="alert"></span></label>
 <label class="nc-field"><span class="nc-label">What does it do?</span><textarea name="idea" maxlength="4000" placeholder="A few sentences. What problem does it solve?"></textarea><span class="nc-err" role="alert"></span></label>
 <label class="nc-field"><span class="nc-label">Who is it for?</span><textarea name="audience" maxlength="1000" style="min-height:70px"></textarea><span class="nc-err" role="alert"></span></label>
-<label class="nc-field"><span class="nc-label">What would “this worked” look like in 3 months? <small>(optional)</small></span><textarea name="success" maxlength="1000" style="min-height:70px"></textarea><span class="nc-err" role="alert"></span></label>
-<div class="nc-group" data-group="hasApp"><span class="nc-label">Do you already have an app or a prototype?</span>
+<div class="nc-group" data-group="privateInfo"><span class="nc-label">Will it need real people&rsquo;s private information from day one?</span>
+<span class="nc-help" style="margin:0 0 6px">For example health details, children&rsquo;s information, ID numbers, or card or bank details. Your first look uses sample data only, so saying yes does not rule you out.</span>
 <div class="nc-choices">
-<label class="nc-choice"><input type="radio" name="hasApp" value="yes"/><span>Yes</span></label>
-<label class="nc-choice"><input type="radio" name="hasApp" value="no"/><span>No, just the idea</span></label>
-<label class="nc-choice"><input type="radio" name="hasApp" value="not_sure"/><span>Not sure</span></label>
+<label class="nc-choice"><input type="radio" name="privateInfo" value="no"/><span>No</span></label>
+<label class="nc-choice"><input type="radio" name="privateInfo" value="yes"/><span>Yes</span></label>
+<label class="nc-choice"><input type="radio" name="privateInfo" value="not_sure"/><span>Not sure</span></label>
 </div><span class="nc-err" role="alert"></span></div>
-<div class="nc-panel" id="ncPanelApp" hidden>
-<label class="nc-field"><span class="nc-label">Where is it today?</span><select name="appWhere"><option value="">Choose…</option><option value="laptop">On my computer</option><option value="repo">In an online repository (such as GitHub)</option><option value="zip">A zip file</option><option value="other">Somewhere else</option><option value="not_sure">Not sure</option></select></label>
-<label class="nc-field"><span class="nc-label">What was it built with? <small>(leave blank if you do not know)</small></span><input type="text" name="appBuiltWith" maxlength="200"/></label>
-<div class="nc-row">
-<label class="nc-field" style="margin:0"><span class="nc-label">Does it use AI?</span><select name="appUsesAI"><option value="">Choose…</option><option value="yes">Yes</option><option value="no">No</option><option value="not_sure">Not sure</option></select></label>
-<label class="nc-field" style="margin:0"><span class="nc-label">People using it in the first months?</span><select name="expectedUsers"><option value="">Choose…</option><option value="few">A few</option><option value="tens">Tens</option><option value="hundreds">Hundreds</option><option value="more">More</option><option value="not_sure">Not sure</option></select></label>
-</div>
-</div>
+<div class="nc-note care" id="ncPrivateNote" hidden><strong>Thank you for telling us.</strong> Ideas like this need extra care. Typically that means a review with us before any real information goes in. It is not a no. It just means a slower, safer start.</div>
+<label class="nc-field"><span class="nc-label">Anything else we should know? <small>(optional)</small></span><textarea name="notes" maxlength="3000" style="min-height:70px"></textarea><span class="nc-err" role="alert"></span></label>
 </fieldset>
 
-<!-- 5 CARE AND RULES -->
-<fieldset class="nc-step" data-step="5" data-name="Care and rules" hidden>
-<legend>Care and rules</legend>
-<p class="nc-help">Saying so does not rule you out.</p>
-<div class="nc-group" data-group="sensitive"><span class="nc-label">Does your idea involve any of these?</span>
-<div class="nc-choices">
-<label class="nc-choice"><input type="checkbox" name="sensitive" value="health"/><span>Health or medical information</span></label>
-<label class="nc-choice"><input type="checkbox" name="sensitive" value="payments"/><span>Taking payments through a payment provider<small>For example Stripe or Square. This is common and does not slow anything down.</small></span></label>
-<label class="nc-choice"><input type="checkbox" name="sensitive" value="money"/><span>Storing people’s card or bank details yourselves<small>Using a payment provider does not count. This is about holding the numbers in your own app.</small></span></label>
-<label class="nc-choice"><input type="checkbox" name="sensitive" value="children"/><span>Children</span></label>
-<label class="nc-choice"><input type="checkbox" name="sensitive" value="accounts"/><span>Logging in to, or managing, other people’s accounts</span></label>
-<label class="nc-choice"><input type="checkbox" name="sensitive" value="ids"/><span>ID numbers (such as driver’s licence or social security numbers)</span></label>
-<label class="nc-choice"><input type="checkbox" name="sensitive" value="none"/><span>None of these, or I am not sure</span></label>
-</div><span class="nc-err" role="alert"></span></div>
-<div class="nc-note care" id="ncSensitiveNote" hidden><strong>Thank you for telling us.</strong> Ideas like this need extra care. Typically that means its own database from the first day, and a review with us before any real information goes in. It is not a no. It just means a slower, safer start.</div>
-<label class="nc-field" id="ncSensitiveWrap" hidden><span class="nc-label">How do you expect that information to be handled? <small>(optional)</small></span><textarea name="sensitiveNotes" maxlength="1500" style="min-height:70px"></textarea></label>
-<div class="nc-row">
-<div class="nc-group" data-group="privacyPolicy"><span class="nc-label">Do you have a privacy policy for your users?</span>
-<div class="nc-choices"><label class="nc-choice"><input type="radio" name="privacyPolicy" value="yes"/><span>Yes</span></label><label class="nc-choice"><input type="radio" name="privacyPolicy" value="no"/><span>No</span></label><label class="nc-choice"><input type="radio" name="privacyPolicy" value="not_yet"/><span>Not yet, I need one</span></label></div><span class="nc-err" role="alert"></span></div>
-<div class="nc-group" data-group="regulated"><span class="nc-label">Is your business in a regulated field? <small>(healthcare, finance, housing, legal…)</small></span>
-<div class="nc-choices"><label class="nc-choice"><input type="radio" name="regulated" value="yes"/><span>Yes</span></label><label class="nc-choice"><input type="radio" name="regulated" value="no"/><span>No</span></label><label class="nc-choice"><input type="radio" name="regulated" value="not_sure"/><span>Not sure</span></label></div><span class="nc-err" role="alert"></span></div>
-</div>
-</fieldset>
-
-<!-- 6 HELP -->
-<fieldset class="nc-step" data-step="6" data-name="Help and timing" hidden>
-<legend>How much help do you want?</legend>
-<p class="nc-help">You can change your mind later.</p>
-<div class="nc-group" data-group="helpLevel"><span class="nc-label">Which is closest?</span>
-<div class="nc-choices">
-<label class="nc-choice"><input type="radio" name="helpLevel" value="self"/><span>I will build it myself<small>You get the place to run it and the rules. You do the work.</small></span></label>
-<label class="nc-choice"><input type="radio" name="helpLevel" value="with_us"/><span>I want to build it with you<small>We work through it together.</small></span></label>
-<label class="nc-choice"><input type="radio" name="helpLevel" value="run_it"/><span>I want you to build it and run it for me<small>You tell us how the work flows. We build it and keep it running.</small></span></label>
-<label class="nc-choice"><input type="radio" name="helpLevel" value="not_sure"/><span>I am not sure yet</span></label>
-</div><span class="nc-err" role="alert"></span></div>
-<div class="nc-group" data-group="startWhen"><span class="nc-label">When would you like people using it?</span>
-<div class="nc-choices">
-<label class="nc-choice"><input type="radio" name="startWhen" value="month"/><span>Within a month</span></label>
-<label class="nc-choice"><input type="radio" name="startWhen" value="one_three"/><span>In one to three months</span></label>
-<label class="nc-choice"><input type="radio" name="startWhen" value="later"/><span>Later than that</span></label>
-<label class="nc-choice"><input type="radio" name="startWhen" value="none"/><span>No date in mind</span></label>
-</div><span class="nc-err" role="alert"></span></div>
-<label class="nc-field"><span class="nc-label">Anything else we should know? <small>(optional)</small></span><span class="nc-help" style="margin:0 0 6px">It helps to tell us which days and times suit you for a first review call.</span><textarea name="notes" maxlength="3000"></textarea><span class="nc-err" role="alert"></span></label>
-</fieldset>
-
-<!-- 7 REVIEW -->
-<fieldset class="nc-step" data-step="7" data-name="Review and send" hidden>
+<!-- 3 REVIEW -->
+<fieldset class="nc-step" data-step="3" data-name="Review and send" hidden>
 <legend>Review and send</legend>
 <p class="nc-help">Please read your answers. Use “Change” to fix anything.</p>
 <dl class="nc-summary" id="ncSummary"></dl>
@@ -2243,7 +2118,7 @@ document.addEventListener('DOMContentLoaded', function() {
 (function () {
   'use strict';
   var TS_SITEKEY = '0x4AAAAAAF9q_gljmTayigh5';   // same public Turnstile key as the contact form
-  var DRAFT_KEY = 'nc_draft_v1';
+  var DRAFT_KEY = 'nc_draft_v2';
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   var form = document.getElementById('ncForm');
@@ -2251,9 +2126,6 @@ document.addEventListener('DOMContentLoaded', function() {
   var steps = [].slice.call(form.querySelectorAll('.nc-step'));
   var last = steps.length - 1;
   var cur = 0;
-  var checked = {};       // key -> { input, data }   results of domain checks for the exact text typed
-  var altCount = 0;
-  var MAX_ALTS = 3;
 
   function $(id) { return document.getElementById(id); }
   function els(name) { return [].slice.call(form.querySelectorAll('[name="' + name + '"]')); }
@@ -2279,126 +2151,13 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   function clearBad(scope) {
     [].slice.call((scope || form).querySelectorAll('.nc-bad')).forEach(function (h) { h.classList.remove('nc-bad'); var e = h.querySelector('.nc-err'); if (e) e.textContent = ''; });
-    ['ncErrOwn', 'ncErrName'].forEach(function (id) { var e = $(id); if (e) { e.textContent = ''; e.style.display = 'none'; } });
   }
-  function badBlock(id, msg) { var e = $(id); e.textContent = msg; e.style.display = 'block'; return e; }
-
   // ---------- showing / hiding the parts that depend on answers ----------
   function setHidden(node, hide) { if (node) node.hidden = !!hide; }
   function syncUI() {
-    var llcWarn = val('companyType') === 'llc' && val('companyName') && !/\bL\.?L\.?C\.?\b/i.test(val('companyName'));
-    setHidden($('ncLlcWarn'), !llcWarn);
-    setHidden($('ncNotRegistered'), val('companyRegistered') !== 'not_yet' && val('companyType') !== 'not_formed');
-    var dc = val('domainChoice');
-    setHidden($('ncPanelOwn'), dc !== 'own');
-    setHidden($('ncPanelName'), dc !== 'name_in_mind');
-    setHidden($('ncPanelIdeas'), dc !== 'need_ideas');
-    setHidden($('ncRegisterWrap'), !dc || dc === 'own');
-    setHidden($('ncPanelApp'), val('hasApp') !== 'yes');
-    var sens = checkedVals('sensitive').filter(function (s) { return s !== 'none' && s !== 'payments'; });
-    setHidden($('ncSensitiveNote'), !sens.length);
-    setHidden($('ncSensitiveWrap'), !sens.length);
+    setHidden($('ncPrivateNote'), val('privateInfo') !== 'yes');
   }
 
-  // ---------- domain checks ----------
-  function norm(s) { return String(s || '').trim().toLowerCase(); }
-  function soon(iso) { if (!iso) return false; var d = new Date(iso); return !isNaN(d) && (d - Date.now()) < 60 * 86400000; }
-  function day(iso) { return iso ? String(iso).slice(0, 10) : ''; }
-
-  function render(target, data, ctx) {
-    target.textContent = '';
-    var cls = 'warn', head = '', more = [];
-    var d = data.domain || '';
-    if (data.status === 'available') {
-      if (ctx === 'own') { cls = 'warn'; head = d + ' does not appear to be registered.'; more.push('Check the spelling. If you meant to register it, choose “Not yet, but I have a name in mind” above.'); }
-      else { cls = 'ok'; head = '✔ ' + d + ' looks available.'; more.push((data.confirmed === false ? 'We could not confirm it just now, so we will check it with you. ' : '') + 'Availability and price are confirmed when you register it, and we cannot reserve it for you.'); }
-    } else if (data.status === 'registered') {
-      if (ctx === 'own') {
-        cls = 'ok'; head = '✔ ' + d + ' is registered.';
-        if (data.registrar) more.push('Registrar: ' + data.registrar + (data.expires ? '. Renews or expires: ' + day(data.expires) + '.' : '.'));
-        if (data.onCloudflare) more.push('Its name servers are at Cloudflare, which is where we like them.');
-        else if (data.nameservers && data.nameservers.length) more.push('Its name servers are not at Cloudflare. That is fine; we can move them later.');
-        if (soon(data.expires)) more.push('It expires soon. Please renew it first.');
-        more.push('We cannot confirm who owns it. We will ask you to prove control before we use it.');
-      } else {
-        cls = 'bad'; head = '✖ ' + d + ' is already taken.';
-        if (data.registrar) more.push('Registered through ' + data.registrar + (data.expires ? ', until ' + day(data.expires) + '.' : '.'));
-        more.push('Try another name, or add more names to check.');
-      }
-    } else if (data.status === 'unsupported') { cls = 'warn'; head = data.message; }
-    else if (data.status === 'invalid') { cls = 'bad'; head = data.message; }
-    else { cls = 'warn'; head = data.message || 'We could not check that right now.'; }
-    target.className = 'nc-result ' + cls;
-    var b = mk('b', null, head); target.appendChild(b);
-    more.forEach(function (m) { if (m) target.appendChild(mk('small', null, m)); });
-  }
-
-  function runCheck(inputEl, resultEl, key, ctx, btn) {
-    var v = inputEl.value.trim();
-    resultEl.textContent = ''; resultEl.className = '';
-    if (!v) { render(resultEl, { status: 'invalid', domain: '', message: 'Type a web address like mybusiness.com.' }, ctx); return Promise.resolve(); }
-    if (location.protocol === 'file:') { render(resultEl, { status: 'unknown', domain: v, message: 'The web address check works on the live site, not in a local file preview.' }, ctx); return Promise.resolve(); }
-    var old = btn ? btn.textContent : '';
-    if (btn) { btn.disabled = true; btn.textContent = 'Checking…'; }
-    return fetch('/api/domain-check?domain=' + encodeURIComponent(v), { headers: { accept: 'application/json' } })
-      .then(function (res) { return res.json().then(function (j) { return j; }); })
-      .then(function (data) { checked[key] = { input: norm(v), data: data }; render(resultEl, data, ctx); })
-      .catch(function () { delete checked[key]; render(resultEl, { status: 'unknown', domain: v, message: 'We could not check that right now. Try again in a moment, or carry on and we will check it with you.' }, ctx); })
-      .then(function () { if (btn) { btn.disabled = false; btn.textContent = old; } });
-  }
-
-  function addAlt(value) {
-    if (altCount >= MAX_ALTS) return null;
-    altCount += 1;
-    var n = altCount;
-    var wrap = mk('div', null); wrap.style.marginTop = '12px'; wrap.id = 'ncAlt' + n;
-    var row = mk('div', 'nc-inline');
-    var inp = document.createElement('input'); inp.type = 'text'; inp.name = 'domainAlt' + n; inp.placeholder = 'another-name.com'; inp.autocomplete = 'off'; inp.maxLength = 253; inp.setAttribute('aria-label', 'Another web address to check'); inp.setAttribute('inputmode', 'url');
-    if (value) inp.value = value;
-    var btn = mk('button', 'nc-btn', 'Check it'); btn.type = 'button'; btn.setAttribute('data-check', 'alt' + n);
-    var res = mk('div', null); res.id = 'ncResultAlt' + n; res.setAttribute('aria-live', 'polite');
-    row.appendChild(inp); row.appendChild(btn); wrap.appendChild(row); wrap.appendChild(res);
-    $('ncAlts').appendChild(wrap);
-    if (altCount >= MAX_ALTS) setHidden($('ncAddAlt'), true);
-    return inp;
-  }
-
-  function nameInputs() {
-    var out = [{ key: 'name0', input: el('domainName0'), result: $('ncResultName0') }];
-    for (var i = 1; i <= altCount; i++) out.push({ key: 'alt' + i, input: el('domainAlt' + i), result: $('ncResultAlt' + i) });
-    return out;
-  }
-
-  function otherEndings() {
-    var base = norm(val('domainName0')).replace(/^[a-z]+:\/\//, '').replace(/^www\./, '').split('/')[0].split('.')[0];
-    var out = $('ncResultEndings'); out.textContent = '';
-    if (!base) { out.appendChild(mk('p', 'nc-result warn', 'Type a name first, then try other endings.')); return; }
-    var current = norm(val('domainName0')).split('.')[1] || '';
-    var list = ['com', 'net', 'org', 'co', 'app'].filter(function (t) { return t !== current; });
-    var btn = $('ncOtherEndings'); btn.disabled = true;
-    var box = mk('div', 'nc-result'); box.appendChild(mk('b', null, 'Other endings for “' + base + '”:'));
-    out.appendChild(box);
-    var chain = Promise.resolve();
-    list.forEach(function (t) {
-      chain = chain.then(function () {
-        var d = base + '.' + t;
-        return fetch('/api/domain-check?domain=' + encodeURIComponent(d)).then(function (r) { return r.json(); }).then(function (data) {
-          var line = mk('small', null);
-          var mark = data.status === 'available' ? '✔ ' : data.status === 'registered' ? '✖ ' : '? ';
-          line.textContent = mark + d + (data.status === 'available' ? ' looks available' : data.status === 'registered' ? ' is taken' : ' could not be checked') + ' ';
-          if (data.status === 'available') {
-            var use = mk('button', 'nc-link', 'Use this one'); use.type = 'button';
-            use.addEventListener('click', function () { el('domainName0').value = d; runCheck(el('domainName0'), $('ncResultName0'), 'name0', 'name', document.querySelector('[data-check="name0"]')); save(); });
-            line.appendChild(use);
-          }
-          box.appendChild(line);
-        }).catch(function () { box.appendChild(mk('small', null, '? ' + d + ' could not be checked')); });
-      });
-    });
-    chain.then(function () { btn.disabled = false; });
-  }
-
-  // ---------- validation, one step at a time ----------
   function validate(i) {
     clearBad(steps[i]);
     var first = null;
@@ -2409,50 +2168,15 @@ document.addEventListener('DOMContentLoaded', function() {
     if (i === 0) {
       need('yourName', 'Please type your name.');
       if (need('email', 'Please type your email.') && !EMAIL_RE.test(val('email'))) bad(el('email'), 'That does not look like an email address.');
+      var cn = val('companyName');
+      if (cn && cn.length < 2) bad(el('companyName'), 'That is too short.');
+      else if (/https?:\/\/|www\./i.test(cn)) bad(el('companyName'), 'Please type the company name, not a web address.');
     } else if (i === 1) {
-      if (need('companyName', 'Please type the company name.')) {
-        if (val('companyName').length < 2) bad(el('companyName'), 'That is too short.');
-        else if (/https?:\/\/|www\./i.test(val('companyName'))) bad(el('companyName'), 'Please type the company name, not a web address.');
-      }
-      needChoice('companyType'); needChoice('companyRegistered');
-    } else if (i === 2) {
       need('appName', 'Please type a name, even a working one.');
-      if (needChoice('domainChoice')) {
-        var dc = val('domainChoice');
-        if (dc === 'own') {
-          var inp = el('domainOwn'), c = checked.own;
-          if (!inp.value.trim()) { var e1 = badBlock('ncErrOwn', 'Please type the web address you own.'); first = first || e1; }
-          else if (!c || c.input !== norm(inp.value)) { var e2 = badBlock('ncErrOwn', 'Please press “Check it” so we can look it up.'); first = first || e2; }
-          else if (c.data.status !== 'registered' && !box('domainAck')) {
-            setHidden($('ncAckWrap'), false);
-            var e3 = badBlock('ncErrOwn', 'We could not confirm it is registered. Fix the spelling, or tick “Carry on anyway”.'); first = first || e3;
-          }
-          if (c && c.data.status !== 'registered') setHidden($('ncAckWrap'), false);
-        } else if (dc === 'name_in_mind') {
-          var list = nameInputs(), anyAvail = false, unchecked = null;
-          list.forEach(function (n) {
-            var v = n.input.value.trim(); if (!v) return;
-            var c2 = checked[n.key];
-            if (!c2 || c2.input !== norm(v)) { if (!unchecked) unchecked = v; }
-            else if (c2.data.status === 'available') anyAvail = true;
-          });
-          if (unchecked) { var e4 = badBlock('ncErrName', 'Please press “Check it” for ' + unchecked + ', or clear that box.'); first = first || e4; }
-          else if (!anyAvail && !box('domainLater')) { var e5 = badBlock('ncErrName', 'None of these is confirmed available yet. Check another name, or tick “I will decide on the call”.'); first = first || e5; }
-        }
-        if (dc !== 'own') needChoice('registerPlan');
-      }
-    } else if (i === 3) {
       if (need('idea', 'Please tell us what it does.') && val('idea').length < 20) bad(el('idea'), 'Please add a little more detail (at least 20 characters).');
       need('audience', 'Please tell us who it is for.');
-      needChoice('hasApp');
-    } else if (i === 4) {
-      var s = checkedVals('sensitive');
-      if (!s.length) bad(el('sensitive').closest('.nc-group'), 'Please tick at least one box, or “None of these”.');
-      else if (s.indexOf('none') > -1 && s.length > 1) bad(el('sensitive').closest('.nc-group'), 'Either tick “None of these”, or the ones that apply, not both.');
-      needChoice('privacyPolicy'); needChoice('regulated');
-    } else if (i === 5) {
-      needChoice('helpLevel'); needChoice('startWhen');
-    } else if (i === 6) {
+      needChoice('privateInfo');
+    } else if (i === 2) {
       if (!box('agree')) bad(el('agree').closest('.nc-group'), 'Please read “Before you start” and tick the box to send your request.');
     }
     if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); var f = first.querySelector ? first.querySelector('input,select,textarea') : null; if (f) f.focus({ preventScroll: true }); return false; }
@@ -2468,26 +2192,11 @@ document.addEventListener('DOMContentLoaded', function() {
     if (list[0].tagName === 'SELECT') { var o = list[0].selectedOptions[0]; return o && list[0].value ? o.text : ''; }
     return (list[0].value || '').trim();
   }
-  function domainWords() {
-    var dc = val('domainChoice'), parts = [disp('domainChoice')];
-    function stat(key, v) { var c = checked[key]; return c && c.input === norm(v) ? ' (' + c.data.status + ')' : ''; }
-    if (dc === 'own' && val('domainOwn')) parts.push(val('domainOwn') + stat('own', val('domainOwn')));
-    if (dc === 'name_in_mind') {
-      nameInputs().forEach(function (n) { var v = n.input.value.trim(); if (v) parts.push(v + stat(n.key, v)); });
-      if (box('domainLater')) parts.push('will decide on the call');
-    }
-    if (dc === 'need_ideas' && val('domainWords')) parts.push('words: ' + val('domainWords'));
-    return parts.filter(Boolean).join('. ');
-  }
   function rows() {
     return [
-      [1, 'Your name', disp('yourName')], [1, 'Email', disp('email')], [1, 'Phone', disp('phone')], [1, 'Role', disp('role')],
-      [2, 'Company', disp('companyName')], [2, 'Company type', disp('companyType')], [2, 'Registered', disp('companyRegistered')], [2, 'State', disp('companyState')],
-      [3, 'App or idea name', disp('appName')], [3, 'Web address', domainWords()], [3, 'Who registers it', val('domainChoice') === 'own' ? '' : disp('registerPlan')],
-      [4, 'What it does', disp('idea')], [4, 'Who it is for', disp('audience')], [4, 'In 3 months', disp('success')], [4, 'Has an app', disp('hasApp')],
-      [4, 'Where it is', val('hasApp') === 'yes' ? disp('appWhere') : ''], [4, 'Built with', val('hasApp') === 'yes' ? disp('appBuiltWith') : ''], [4, 'Uses AI', val('hasApp') === 'yes' ? disp('appUsesAI') : ''], [4, 'People using it', val('hasApp') === 'yes' ? disp('expectedUsers') : ''],
-      [5, 'Care areas', disp('sensitive')], [5, 'How handled', disp('sensitiveNotes')], [5, 'Privacy policy', disp('privacyPolicy')], [5, 'Regulated field', disp('regulated')],
-      [6, 'Help wanted', disp('helpLevel')], [6, 'People using it', disp('startWhen')], [6, 'Anything else', disp('notes')]
+      [1, 'Your name', disp('yourName')], [1, 'Email', disp('email')], [1, 'Company', disp('companyName')],
+      [2, 'App or idea name', disp('appName')], [2, 'What it does', disp('idea')], [2, 'Who it is for', disp('audience')],
+      [2, 'Private information from day one', disp('privateInfo')], [2, 'Anything else', disp('notes')]
     ].filter(function (r) { return r[2]; });
   }
   function fillSummary(dl, withChange) {
@@ -2528,14 +2237,13 @@ document.addEventListener('DOMContentLoaded', function() {
   // ---------- saving a draft in this browser (never the security check) ----------
   function save() {
     try {
-      var d = { step: cur, f: {}, alts: [] };
+      var d = { step: cur, f: {} };
       [].slice.call(form.elements).forEach(function (x) {
-        if (!x.name || x.name === 'companyWebsite' || x.name.indexOf('domainAlt') === 0 || x.name === 'agree') return;
+        if (!x.name || x.name === 'companyWebsite' || x.name === 'agree') return;
         if (x.type === 'radio') { if (x.checked) d.f[x.name] = x.value; }
         else if (x.type === 'checkbox') { d.f[x.name] = d.f[x.name] || []; if (x.checked) d.f[x.name].push(x.value); }
         else d.f[x.name] = x.value;
       });
-      for (var i = 1; i <= altCount; i++) d.alts.push(el('domainAlt' + i).value);
       localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
       setHidden($('ncDraft'), false);
     } catch (_) { /* private mode or blocked: the form still works */ }
@@ -2553,7 +2261,6 @@ document.addEventListener('DOMContentLoaded', function() {
           else x.value = v;
         });
       });
-      (d.alts || []).forEach(function (v) { addAlt(v); });
       syncUI();
       setHidden($('ncDraft'), false);
     } catch (_) { try { localStorage.removeItem(DRAFT_KEY); } catch (__) {} }
@@ -2561,18 +2268,12 @@ document.addEventListener('DOMContentLoaded', function() {
   function forget() { try { localStorage.removeItem(DRAFT_KEY); } catch (_) {} }
 
   // ---------- sending ----------
-  var FIELD_STEP = { yourName: 0, email: 0, companyName: 1, companyType: 1, companyRegistered: 1, appName: 2, domainChoice: 2, domain: 2, domainAlternates: 2, registerPlan: 2, idea: 3, audience: 3, hasApp: 3, sensitive: 4, privacyPolicy: 4, regulated: 4, helpLevel: 5, startWhen: 5, agree: 6 };
+  var FIELD_STEP = { yourName: 0, email: 0, companyName: 0, appName: 1, idea: 1, audience: 1, privateInfo: 1, notes: 1, agree: 2 };
   function collect() {
-    var dc = val('domainChoice'), domain = '', alts = [];
-    if (dc === 'own') domain = val('domainOwn');
-    if (dc === 'name_in_mind') { domain = val('domainName0'); for (var i = 1; i <= altCount; i++) { var v = val('domainAlt' + i); if (v) alts.push(v); } }
     return {
-      yourName: val('yourName'), email: val('email'), phone: val('phone'), role: val('role'),
-      companyName: val('companyName'), companyType: val('companyType'), companyRegistered: val('companyRegistered'), companyState: val('companyState'),
-      appName: val('appName'), domainChoice: dc, domain: domain, domainAlternates: alts, domainLater: box('domainLater'), domainAck: box('domainAck'), domainWords: val('domainWords'), registerPlan: dc === 'own' ? '' : val('registerPlan'),
-      idea: val('idea'), audience: val('audience'), success: val('success'), hasApp: val('hasApp'), appWhere: val('appWhere'), appBuiltWith: val('appBuiltWith'), appUsesAI: val('appUsesAI'), expectedUsers: val('expectedUsers'),
-      sensitive: checkedVals('sensitive'), sensitiveNotes: val('sensitiveNotes'), privacyPolicy: val('privacyPolicy'), regulated: val('regulated'),
-      helpLevel: val('helpLevel'), startWhen: val('startWhen'), notes: val('notes'), agree: box('agree'), companyWebsite: val('companyWebsite')
+      yourName: val('yourName'), email: val('email'), companyName: val('companyName'),
+      appName: val('appName'), idea: val('idea'), audience: val('audience'), privateInfo: val('privateInfo'), notes: val('notes'),
+      agree: box('agree'), companyWebsite: val('companyWebsite')
     };
   }
   function statusMsg(msg, isErr) { var s = $('ncStatus'); s.textContent = msg; s.className = 'nc-status' + (isErr ? ' error' : ''); }
@@ -2606,8 +2307,6 @@ document.addEventListener('DOMContentLoaded', function() {
           show(min);
           keys.forEach(function (k) {
             if (FIELD_STEP[k] !== min) return;
-            if (k === 'domain') { badBlock(val('domainChoice') === 'own' ? 'ncErrOwn' : 'ncErrName', fields[k]); return; }
-            if (k === 'domainAlternates') { badBlock('ncErrName', fields[k]); return; }
             var node = el(k); if (node) setBad(node.closest('.nc-group') || node, fields[k]);
           });
         }
@@ -2622,23 +2321,7 @@ document.addEventListener('DOMContentLoaded', function() {
   $('ncNext').addEventListener('click', next);
   $('ncBack').addEventListener('click', function () { show(cur - 1); save(); });
   $('ncClear').addEventListener('click', function () { forget(); location.reload(); });
-  $('ncAddAlt').addEventListener('click', function () { var i = addAlt(); if (i) i.focus(); });
-  $('ncOtherEndings').addEventListener('click', otherEndings);
-  form.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-check]'); if (!b) return;
-    var k = b.getAttribute('data-check');
-    if (k === 'own') runCheck(el('domainOwn'), $('ncResultOwn'), 'own', 'own', b);
-    else if (k === 'name0') runCheck(el('domainName0'), $('ncResultName0'), 'name0', 'name', b);
-    else { var n = k.slice(3); runCheck(el('domainAlt' + n), $('ncResultAlt' + n), k, 'name', b); }
-  });
-  form.addEventListener('input', function (e) {
-    var n = e.target.name || '';
-    if (n === 'sensitive') {
-      var self = e.target;
-      if (self.checked) els('sensitive').forEach(function (x) { if (self.value === 'none' ? x !== self : x.value === 'none') x.checked = false; });
-    }
-    syncUI(); save();
-  });
+  form.addEventListener('input', function () { syncUI(); save(); });
   form.addEventListener('change', function () { syncUI(); save(); });
   $('ncPrint').addEventListener('click', function () { window.print(); });
   $('ncDownload').addEventListener('click', function () {

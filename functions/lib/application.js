@@ -18,12 +18,14 @@ const ENUMS = {
   expectedUsers: ['few', 'tens', 'hundreds', 'more', 'not_sure'],
   privacyPolicy: ['yes', 'no', 'not_yet'],
   regulated: ['yes', 'no', 'not_sure'],
+  privateInfo: ['yes', 'no', 'not_sure'],
   helpLevel: ['self', 'with_us', 'run_it', 'not_sure'],
   startWhen: ['month', 'one_three', 'later', 'none'],
 };
-const SENSITIVE_KEYS = ['health', 'money', 'children', 'accounts', 'ids'];
+const SENSITIVE_KEYS = ['health', 'money', 'children', 'accounts', 'ids', 'private_info'];
 // 'payments' (taking payments through a provider such as Stripe) is recorded for the team but is NOT a sensitive-data flag.
 const ALL_SENSITIVE = [...SENSITIVE_KEYS, 'payments', 'none'];
+// The short form asks one question, privateInfo, and records it as the sensitive list the rest of the platform already reads.
 
 const LABELS = {
   companyType: { llc: 'LLC', corp: 'Corporation', sole: 'Sole proprietor', partnership: 'Partnership', not_formed: 'Not formed yet', other: 'Other' },
@@ -36,9 +38,10 @@ const LABELS = {
   expectedUsers: { few: 'A few people', tens: 'Tens', hundreds: 'Hundreds', more: 'More', not_sure: 'Not sure' },
   privacyPolicy: { yes: 'Yes', no: 'No', not_yet: 'Not yet' },
   regulated: { yes: 'Yes', no: 'No', not_sure: 'Not sure' },
+  privateInfo: { yes: 'Yes', no: 'No', not_sure: 'Not sure' },
   helpLevel: { self: 'Build it myself', with_us: 'Build it with us', run_it: 'We build and run it', not_sure: 'Not sure yet' },
   startWhen: { month: 'Within a month', one_three: 'In 1 to 3 months', later: 'Later', none: 'No date' },
-  sensitive: { health: 'Health or medical information', payments: 'Takes payments through a payment provider (not flagged)', money: 'Stores people’s card or bank details itself', children: 'Children', accounts: 'Logging in to or managing other people’s accounts', ids: 'ID numbers', none: 'None of these / not sure' },
+  sensitive: { health: 'Health or medical information', payments: 'Takes payments through a payment provider (not flagged)', money: 'Stores people’s card or bank details itself', children: 'Children', accounts: 'Logging in to or managing other people’s accounts', ids: 'ID numbers', none: 'None of these / not sure', private_info: 'Needs real people’s private information from day one' },
 };
 
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
@@ -67,14 +70,14 @@ export function validateApplication(body) {
   text('phone', { max: 40 });
   text('role', { max: 80 });
 
-  text('companyName', { required: true, max: 160, min: 2, label: 'the company name' });
+  text('companyName', { max: 160, min: 2 });
   if (/https?:\/\/|www\./i.test(clean.companyName || '')) errors.companyName = 'Please type the company name, not a web address.';
-  pick('companyType');
-  pick('companyRegistered');
+  pick('companyType', { required: false });
+  pick('companyRegistered', { required: false });
   text('companyState', { max: 60 });
 
   text('appName', { required: true, max: 120, label: 'the name of your app or idea' });
-  pick('domainChoice');
+  pick('domainChoice', { required: false });
   text('domain', { max: 253 });
   text('domainWords', { max: 200 });
   clean.domainAlternates = (Array.isArray(body.domainAlternates) ? body.domainAlternates : []).slice(0, 3).map((d) => str(d).slice(0, 253)).filter(Boolean);
@@ -94,7 +97,7 @@ export function validateApplication(body) {
   text('idea', { required: true, max: 4000, min: 20, label: 'what the idea does' });
   text('audience', { required: true, max: 1000, label: 'who it is for' });
   text('success', { max: 1000 });
-  pick('hasApp');
+  pick('hasApp', { required: false });
   if (clean.hasApp === 'yes') {
     pick('appWhere', { required: false });
     text('appBuiltWith', { max: 200 });
@@ -104,18 +107,21 @@ export function validateApplication(body) {
     clean.appWhere = clean.appBuiltWith = clean.appUsesAI = clean.expectedUsers = '';
   }
 
-  const sens = Array.isArray(body.sensitive) ? body.sensitive.map(str) : [];
-  if (!sens.length) errors.sensitive = 'Please tick at least one box, or “None of these”.';
-  else if (!sens.every((s) => ALL_SENSITIVE.includes(s))) errors.sensitive = 'Please choose from the boxes shown.';
+  // One question now: will it need real people's private information from day one?
+  pick('privateInfo', { required: false });
+  let sens = Array.isArray(body.sensitive) ? body.sensitive.map(str) : [];
+  if (!sens.length && clean.privateInfo) sens = [clean.privateInfo === 'yes' ? 'private_info' : 'none'];
+  if (!sens.length) errors.privateInfo = 'Please choose one.';
+  else if (!sens.every((s) => ALL_SENSITIVE.includes(s))) errors.privateInfo = 'Please choose one of the options.';
   clean.sensitive = [...new Set(sens)];
-  if (clean.sensitive.includes('none') && clean.sensitive.length > 1) errors.sensitive = 'Either tick “None of these”, or tick the ones that apply, not both.';
+  if (clean.sensitive.includes('none') && clean.sensitive.length > 1) errors.privateInfo = 'Please choose one.';
   clean.isSensitive = clean.sensitive.some((s) => SENSITIVE_KEYS.includes(s));
   text('sensitiveNotes', { max: 1500 });
-  pick('privacyPolicy');
-  pick('regulated');
+  pick('privacyPolicy', { required: false });
+  pick('regulated', { required: false });
 
-  pick('helpLevel');
-  pick('startWhen');
+  pick('helpLevel', { required: false });
+  pick('startWhen', { required: false });
   text('notes', { max: 3000 });
 
   if (body.agree !== true) errors.agree = 'Please read the notes and tick the box to continue.';
@@ -172,13 +178,13 @@ export function buildTeamEmail(id, c, checks, when) {
 <tr><td style="background:${NAVY_DARK};padding:26px 34px;border-radius:14px 14px 0 0;"><span style="font-size:20px;font-weight:800;color:#fff;">XLerator<span style="color:${BLUE}">AI</span></span> <span style="float:right;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:${BLUE};">New client application</span></td></tr>
 <tr><td style="background:#fff;padding:30px 34px;border-left:1px solid ${BORDER};border-right:1px solid ${BORDER};">
 <p style="margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:${MUTED};">Reference ${esc(id)}</p>
-<h1 style="margin:0 0 18px;font-size:21px;color:${NAVY};line-height:1.3;">${esc(c.companyName)}: ${esc(c.appName)}</h1>
+<h1 style="margin:0 0 18px;font-size:21px;color:${NAVY};line-height:1.3;">${esc(c.companyName ? c.companyName + ': ' : '')}${esc(c.appName)}</h1>
 ${flag}
 ${section('About the applicant', [row('Name', c.yourName), row('Email', `<a href="mailto:${esc(c.email)}" style="color:${BLUE};">${esc(c.email)}</a>`, true), row('Phone', c.phone), row('Role', c.role)])}
 ${section('Company', [row('Legal name', c.companyName), row('Type', L('companyType', c.companyType)), row('State', c.companyState), row('Registered', L('companyRegistered', c.companyRegistered))])}
 ${section('Web address', domainRows)}
 ${section('The idea', [row('App or idea name', c.appName), row('What it does', c.idea), row('Who it is for', c.audience), row('Success in 3 months', c.success), row('Has an app already', L('hasApp', c.hasApp)), row('Where it is', c.appWhere ? L('appWhere', c.appWhere) : ''), row('Built with', c.appBuiltWith), row('Uses AI', c.appUsesAI ? L('appUsesAI', c.appUsesAI) : ''), row('Expected users', c.expectedUsers ? L('expectedUsers', c.expectedUsers) : '')])}
-${section('Care and rules', [row('Sensitive areas', sens), row('How handled', c.sensitiveNotes), row('Privacy policy for users', L('privacyPolicy', c.privacyPolicy)), row('Regulated field', L('regulated', c.regulated))])}
+${section('Care and rules', [row('Private information from day one', c.privateInfo ? L('privateInfo', c.privateInfo) : ''), row('Sensitive areas', sens), row('How handled', c.sensitiveNotes), row('Privacy policy for users', L('privacyPolicy', c.privacyPolicy)), row('Regulated field', L('regulated', c.regulated))])}
 ${section('Help and timing', [row('Help wanted', L('helpLevel', c.helpLevel)), row('Wants people using it', L('startWhen', c.startWhen)), row('Anything else', c.notes)])}
 <p style="margin:24px 0 0;font-size:13px;color:${MUTED};line-height:1.6;">Received ${esc(when)}. The applicant was <strong>not</strong> emailed; they were shown this reference on screen. Reply to this message to reach them. Before accepting: fit, capacity (we take a limited number of customers at a time), cost, and the sensitive-data answers.</p>
 </td></tr>

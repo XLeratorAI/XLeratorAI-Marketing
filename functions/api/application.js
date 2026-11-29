@@ -95,7 +95,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
       from: FROM_EMAIL,
       to: [TEAM_EMAIL],
       reply_to: clean.email,
-      subject: `${clean.isSensitive ? '[SENSITIVE] ' : ''}New client application ${id}: ${clean.companyName}, ${clean.appName}`.replace(/[\r\n\t]+/g, ' ').slice(0, 250),
+      subject: `${clean.isSensitive ? '[SENSITIVE] ' : ''}New client application ${id}: ${clean.companyName ? clean.companyName + ', ' : ''}${clean.appName}`.replace(/[\r\n\t]+/g, ' ').slice(0, 250),
       html: buildTeamEmail(id, clean, checks, when),
     });
   } catch (err) {
