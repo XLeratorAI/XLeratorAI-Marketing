@@ -9,7 +9,7 @@
 <!-- Unlisted preview page for the XLeratorAI team. Not linked from the site and kept out of search engines until it is approved. -->
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&amp;display=swap" rel="stylesheet"/>
 <style>@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
 
 :root {
@@ -1733,46 +1733,111 @@ body.v3-home {
 @media(max-width:560px){.v3-footer .footer-top.v3-footer-simple{grid-template-columns:1fr}.v3-footer .footer-brand{grid-column:auto}}
 </style>
 <style id="garden-styles">
-/* The Garden page: built on the site's own look (header, footer, fonts, colours and buttons come from the shared styles above) */
-.gd-hero{padding:138px 0 64px;background:linear-gradient(135deg,#eff5ff,#f9fcff 55%,#eef9f4);border-bottom:1px solid var(--v3-line)}
-.gd-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-.gd-hero h1{font-size:clamp(2.4rem,4.4vw,3.8rem);line-height:1.05;letter-spacing:-.05em;margin:10px 0 18px;color:var(--v3-navy)}
-.gd-hero h1 span{color:var(--v3-teal)}
-.gd-lead{font-size:1.05rem;line-height:1.75;max-width:560px;color:var(--v3-muted)}
-.gd-note{font-size:.85rem;color:#7b8da3;margin-top:14px}
-.gd-actions{margin-top:26px}
-.gd-hero-card{background:#fff;border:1px solid rgba(31,78,121,.14);border-radius:24px;padding:12px;box-shadow:var(--v3-card-shadow)}
-.gd-hero-card img{width:100%;height:auto;border-radius:16px;display:block}
-.gd-caption{font-size:.85rem;line-height:1.6;color:#7b8da3;text-align:center;margin-top:12px}
-button.v3-btn{cursor:pointer}
+/* The Garden page. Header, footer and base fonts come from the site's shared styles above; the look below is the Garden redesign (forest green, soft pastels, Manrope headings). */
+.gd{--gd-ink:#163b32;--gd-green:#2d674f;--gd-sage:#dce8d5;--gd-sky:#d9e8ea;--gd-sand:#f3e0c4;--gd-cream:#f7faf9;--gd-mint:#eef6f8;--gd-line:rgba(22,59,50,.16);--gd-body:#48675f;font-family:'DM Sans',sans-serif;color:var(--gd-ink);background:var(--gd-cream)}
+.gd h1,.gd h2,.gd h3{font-family:'Manrope',sans-serif;color:var(--gd-ink)}
+.gd a:focus-visible,.gd button:focus-visible{outline:2px solid #145b83;outline-offset:4px}
+.gd-wrap{max-width:1240px;margin:0 auto;padding:0 5vw}
+.gd-eyebrow{display:inline-flex;align-items:center;gap:8px;background:#e3ebd8;border-radius:99px;padding:8px 14px;font:700 .68rem 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gd-ink)}
+.gd-kicker{display:block;font:700 .68rem 'DM Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#496d56}
+.gd-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;border-radius:99px;padding:15px 24px;font:700 .9rem 'DM Sans',sans-serif;text-decoration:none;cursor:pointer;border:0;transition:transform .2s,background .2s}
+.gd-btn:hover{transform:translateY(-2px)}
+.gd-btn-dark{background:var(--gd-ink);color:#fff}
+.gd-btn-dark:hover{background:#285a4c}
+.gd-btn-cream{background:#f7f2e8;color:var(--gd-ink)}
+.gd-link{display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:0;cursor:pointer;font:700 .86rem 'DM Sans',sans-serif;color:var(--gd-ink)}
+.gd-play{display:grid;place-items:center;width:32px;height:32px;border:1px solid #95a99d;border-radius:50%;font-size:.55rem;padding-left:2px;background:#fff}
+.gd-arrow{display:inline-flex;align-items:center;gap:8px;font:700 .8rem 'DM Sans',sans-serif;color:var(--gd-ink);text-decoration:none;border-bottom:1px solid #8da096;padding-bottom:3px}
 
-.gd-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.gd-step{background:#fff;border:1px solid rgba(31,78,121,.12);border-radius:18px;padding:24px;box-shadow:var(--v3-card-shadow)}
-.gd-num{width:32px;height:32px;border-radius:50%;background:var(--v3-teal);color:#fff;font:800 .85rem 'Plus Jakarta Sans',sans-serif;display:grid;place-items:center;margin-bottom:14px}
-.gd-step h3{font-size:1.02rem;color:var(--v3-navy);margin:0 0 6px}
-.gd-step p{font-size:.9rem;line-height:1.6}
+/* hero */
+.gd-hero{padding:118px 0 40px;background:radial-gradient(circle at 5% 15%,rgba(220,236,244,.75),transparent 32%),var(--gd-cream)}
+.gd-hero-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:4vw;align-items:center}
+.gd-hero h1{font-weight:600;font-size:clamp(2.9rem,5.3vw,4.9rem);line-height:.99;letter-spacing:-.055em;margin:26px 0 24px}
+.gd-hero h1 em{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-style:italic;color:#518163;letter-spacing:-.03em}
+.gd-lead{font-size:1.12rem;line-height:1.65;max-width:540px;color:var(--gd-body)}
+.gd-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:30px}
+.gd-note{font-size:.85rem;color:#6a7d77;margin-top:18px}
+.gd-hero-visual{position:relative}
+.gd-hero-visual::before{content:"";position:absolute;inset:5% 1% -2% 2%;background:#deedf3;border-radius:48% 52% 45% 55%/58% 42% 58% 42%;transform:rotate(-3deg)}
+.gd-hero-visual img{position:relative;display:block;width:100%;height:auto}
+.gd-sticker{position:absolute;z-index:2;top:9%;right:1%;background:#fff;border:1px solid var(--gd-line);border-radius:14px 14px 14px 2px;padding:13px 17px;font-size:.78rem;line-height:1.5;transform:rotate(3deg);box-shadow:0 12px 30px rgba(33,61,51,.1)}
 
-.gd-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
-.gd-tier{background:#fff;border:1px solid rgba(31,78,121,.14);border-radius:22px;padding:26px;box-shadow:var(--v3-card-shadow);display:flex;flex-direction:column;position:relative}
-.gd-tier.start{border:2px solid var(--v3-teal)}
-.gd-badge{position:absolute;top:-13px;right:22px;background:var(--v3-teal);color:#fff;font:800 .68rem 'Plus Jakarta Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:999px}
-.gd-tier h3{font-size:1.4rem;letter-spacing:-.03em;margin:0;color:var(--v3-navy)}
-.gd-tag{font:800 .7rem 'Plus Jakarta Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7b8da3;margin:2px 0 12px}
-.gd-tier img{width:100%;height:auto;border-radius:14px;border:1px solid var(--v3-line);margin-bottom:14px;display:block}
-.gd-price{font:800 2.1rem/1.1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.04em;color:var(--v3-navy)}
-.gd-price span{font:500 .92rem 'DM Sans',sans-serif;letter-spacing:0;color:#7b8da3}
-.gd-pricenote{font-size:.86rem;font-weight:700;color:var(--v3-teal);margin:4px 0 14px;min-height:1.4em}
-.gd-tier ul{list-style:none;margin:0 0 8px;padding:16px 0 0;border-top:1px solid var(--v3-line);display:grid;gap:10px;flex-grow:1;align-content:start}
-.gd-tier li{position:relative;padding-left:28px;font-size:.9rem;line-height:1.5;color:#45617b}
-.gd-tier li::before{content:'\2713';position:absolute;left:0;top:1px;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--v3-teal);font-size:.65rem;font-weight:800}
-.gd-foot{font-size:.84rem;line-height:1.55;color:#7b8da3;margin-top:10px}
+/* section headings */
+.gd-section{padding:84px 0}
+.gd-head h2{font-weight:600;font-size:clamp(2.2rem,4.2vw,3.7rem);line-height:1.06;letter-spacing:-.05em;margin:16px 0 0}
+.gd-head p{font-size:1.02rem;line-height:1.65;color:#5c766e;margin-top:18px}
+.gd-center{text-align:center}
+.gd-center p{max-width:560px;margin-left:auto;margin-right:auto}
 
-.gd-know{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 28px;max-width:960px;margin:0 auto}
-.gd-know div{background:#f7fafd;border:1px solid rgba(31,78,121,.12);border-radius:16px;padding:20px 22px}
-.gd-know strong{display:block;color:var(--v3-navy);font-family:'Plus Jakarta Sans',sans-serif;margin-bottom:4px}
-.gd-know p{font-size:.92rem;line-height:1.6}
+/* how it works */
+.gd-how{background:#fff}
+.gd-journey{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:44px auto 0}
+.gd-journey::before{content:"";position:absolute;top:110px;left:12%;right:12%;border-top:1px dashed #8ca293}
+.gd-jstep{position:relative;text-align:center}
+.gd-art{position:relative;height:220px;display:flex;align-items:center;justify-content:center}
+.gd-art img{height:100%;width:auto;max-width:100%;object-fit:contain;mix-blend-mode:multiply}
+.gd-jnum{position:absolute;top:8px;right:calc(50% - 92px);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gd-ink);color:#fff;font:700 .72rem 'Manrope',sans-serif}
+.gd-jstep h3{font-size:1.14rem;letter-spacing:-.03em;font-weight:700;margin:6px 0 0}
+.gd-jstep p{color:#61766f;max-width:230px;margin:10px auto 0;font-size:.9rem;line-height:1.6}
 
-/* video pop-up */
+/* plans */
+.gd-plans{background:var(--gd-mint)}
+.gd-split{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:40px}
+.gd-split p{max-width:410px;justify-self:end;padding-bottom:8px;margin:0}
+.gd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gd-card{display:flex;flex-direction:column;border-radius:4px;padding:20px}
+.gd-card.patch{background:var(--gd-sage)}
+.gd-card.greenhouse{background:var(--gd-sky)}
+.gd-card.market{background:var(--gd-sand)}
+.gd-stage{align-self:flex-start;background:rgba(255,255,255,.72);border-radius:99px;padding:7px 12px;font:700 .62rem 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.gd-visual{display:grid;place-items:center;height:236px}
+.gd-visual img{width:min(100%,232px);height:auto;max-height:232px;object-fit:contain;mix-blend-mode:multiply}
+.gd-info{display:flex;flex-direction:column;flex:1;background:rgba(255,255,255,.87);padding:26px}
+.gd-tag{margin:0;font:700 .7rem 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#4e685f}
+.gd-info h3{font-size:1.55rem;letter-spacing:-.04em;font-weight:700;line-height:1.2;margin:6px 0 18px}
+.gd-price{display:flex;align-items:flex-end;gap:6px;font:600 2.2rem/1 'Manrope',sans-serif;letter-spacing:-.04em;color:var(--gd-ink)}
+.gd-price span{font:500 .8rem 'DM Sans',sans-serif;letter-spacing:0;color:#6a7d77;margin-bottom:5px}
+.gd-pricenote{font-size:.84rem;font-weight:700;color:var(--gd-green);margin:8px 0 0;min-height:2.6em}
+.gd-info ul{list-style:outside;margin:14px 0 14px;padding:15px 0 0 1.15em;border-top:1px solid var(--gd-line);display:grid;gap:9px;font-size:.88rem;line-height:1.5;color:#36584d}
+.gd-info li::marker{color:var(--gd-green)}
+.gd-foot{font-size:.82rem;line-height:1.55;color:#6a7d77;margin:0 0 18px}
+.gd-info .gd-arrow{align-self:flex-start;margin-top:auto}
+.gd-addons{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin:24px auto 0;padding:20px 28px;background:var(--gd-cream);border:1px solid var(--gd-line);border-radius:10px}
+.gd-addons h3{font-size:1rem;font-weight:700;margin:0}
+.gd-addons p{margin:4px 0 0;font-size:.88rem;color:#4d6b62}
+.gd-currency{margin:12px 2px 0;font-size:.78rem;color:#4d6b62}
+
+/* Farmhand */
+.gd-farmhand{background:linear-gradient(115deg,transparent 54%,rgba(220,236,244,.45) 54%)}
+.gd-fh-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:7vw;align-items:center}
+.gd-fh-art{height:520px;display:flex;align-items:center;overflow:hidden;background:#dcebf1;border-radius:48% 52% 45% 55%/56% 45% 55% 44%}
+.gd-fh-art img{width:100%;height:auto;display:block}
+.gd-fh h2{font-weight:600;font-size:clamp(2.2rem,4.2vw,3.7rem);line-height:1.05;letter-spacing:-.05em;margin:18px 0 22px}
+.gd-fh-lead{font-size:1.02rem;line-height:1.7;color:#59736b;max-width:510px;margin:0}
+.gd-fh ul{list-style:none;margin:28px 0 24px;padding:0}
+.gd-fh li{display:flex;gap:18px;padding:18px 0;border-top:1px solid var(--gd-line)}
+.gd-fh li>span{flex:none;display:grid;place-items:center;width:28px;height:28px;border:1px solid #9eb0a7;border-radius:50%;font:700 .62rem 'Manrope',sans-serif}
+.gd-fh li b{display:block;font:700 .98rem 'Manrope',sans-serif}
+.gd-fh li p{margin:3px 0 0;font-size:.88rem;color:#6a7c76}
+
+/* good to know */
+.gd-know-sec{background:#fff}
+.gd-know{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 24px;max-width:980px;margin:40px auto 0}
+.gd-know div{background:var(--gd-cream);border:1px solid var(--gd-line);border-radius:16px;padding:22px 24px}
+.gd-know strong{display:block;font:700 1rem 'Manrope',sans-serif;color:var(--gd-ink);margin-bottom:5px}
+.gd-know p{margin:0;font-size:.93rem;line-height:1.6;color:var(--gd-body)}
+
+/* final call */
+.gd-cta{position:relative;overflow:hidden;background:var(--gd-ink);color:#fff;text-align:center;padding:110px 0}
+.gd-cta .gd-eyebrow{color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25)}
+.gd-cta h2{color:#fff;font-weight:600;font-size:clamp(2.8rem,6vw,4.9rem);line-height:1.02;letter-spacing:-.055em;margin:24px 0 16px}
+.gd-cta p{color:#b8cbc4;font-size:1rem;margin:0 0 30px}
+.gd-sprout{position:absolute;color:#81a58c}
+.gd-sprout.a{width:110px;bottom:0;left:8%}
+.gd-sprout.b{width:64px;top:70px;right:9%;transform:rotate(20deg)}
+.gd-spark{position:absolute;top:90px;left:16%;font-size:1.8rem;color:#e6bd59}
+
+/* video pop-up (unchanged from the previous page) */
 dialog#vdlg{border:0;padding:0;background:transparent;width:min(92vw,800px);max-width:none;margin:auto;overflow:visible}
 dialog#vdlg::backdrop{background:rgba(15,25,40,.72)}
 .vwin{background:#fff;border-radius:20px;padding:14px 14px 16px;box-shadow:0 24px 70px rgba(0,0,0,.45);position:relative}
@@ -1782,21 +1847,46 @@ dialog#vdlg::backdrop{background:rgba(15,25,40,.72)}
 .vlink{position:absolute;left:26%;top:58.5%;width:48%;height:13.5%;border-radius:999px;cursor:pointer}
 .vlink:hover,.vlink:focus-visible{box-shadow:0 0 0 4px rgba(47,111,237,.55)}
 .vactions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+button.v3-btn{cursor:pointer}
 .vactions .v3-btn{width:auto;padding:11px 22px}
 .vtx{margin:10px 6px 0;font-size:.85rem;color:#45617b}
 .vtx summary{cursor:pointer;color:#7b8da3;text-align:center}
 .vtx p{margin-top:8px}
 
-@media(max-width:900px){
-  .gd-hero{padding:118px 0 48px}
-  .gd-hero-grid,.gd-tiers,.gd-know{grid-template-columns:1fr}
-  .gd-steps{grid-template-columns:repeat(2,1fr)}
-  .gd-hero-card{max-width:440px;margin:0 auto}
+@media(max-width:980px){
+  .gd-hero{padding:104px 0 28px}
+  .gd-hero-grid{grid-template-columns:1fr;text-align:center}
+  .gd-hero-copy{display:flex;flex-direction:column;align-items:center}
+  .gd-actions{justify-content:center}
+  .gd-hero-visual{max-width:620px;margin:8px auto 0}
+  .gd-section{padding:64px 0}
+  .gd-journey{grid-template-columns:repeat(2,1fr);gap:20px 24px}
+  .gd-journey::before{display:none}
+  .gd-split{grid-template-columns:1fr;gap:14px}
+  .gd-split p{justify-self:start;padding-bottom:0}
+  .gd-grid{grid-template-columns:1fr;max-width:620px;margin:0 auto}
+  .gd-addons,.gd-currency{max-width:620px;margin-left:auto;margin-right:auto}
+  .gd-farmhand{background:none}
+  .gd-fh-grid{grid-template-columns:1fr}
+  .gd-fh-art{max-width:640px;margin:0 auto;height:auto;aspect-ratio:3/2}
+  .gd-fh-copy{max-width:640px;margin:0 auto}
+  .gd-know{grid-template-columns:1fr}
 }
 @media(max-width:560px){
-  .gd-steps{grid-template-columns:1fr}
+  .gd-wrap{padding:0 6vw}
+  .gd-hero h1{font-size:2.9rem}
+  .gd-lead{font-size:1rem}
+  .gd-actions{flex-direction:column;gap:18px}
+  .gd-sticker{top:3%;right:-2%}
+  .gd-journey{grid-template-columns:1fr;gap:10px}
+  .gd-art{height:190px}
+  .gd-jnum{right:calc(50% - 82px)}
+  .gd-info{padding:22px}
+  .gd-sprout.a{width:64px}
+  .gd-cta{padding:84px 0}
 }
-
+@media(prefers-reduced-motion:reduce){.gd-btn{transition:none}.gd-btn:hover{transform:none}html{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
 main{padding-top:0}
 </style>
 </head>
@@ -1812,116 +1902,169 @@ main{padding-top:0}
 </div>
 </header>
 <div class="mobile-nav-overlay" id="mobileNav"><a href="/what-we-do">What We Do</a><a href="/solutions">Solutions</a><a href="/partner">Partner With Us</a><a href="/ai-sweet-spot">AI Sweet Spot</a><a href="/small-business">Small Business</a><a href="/trust">Trust</a><a href="/about">About</a><a class="mobile-nav-cta" href="/contact">Let's Talk</a></div>
-<main>
+<main class="gd">
   <!-- Hero -->
   <section class="gd-hero">
-    <div class="v3-wrap gd-hero-grid">
-      <div>
-        <div class="v3-eyebrow">The AI Community Garden</div>
-        <h1>Got an idea for an app? <span>Watch it come to life, before you pay a cent.</span></h1>
-        <p class="gd-lead">Tell us what you have in mind. A real person reads it, and if it fits, we send you a short video and a working first look of your app, free. No card, no catch. Just your idea, alive.</p>
-        <div class="v3-actions gd-actions">
-          <a href="/new-client" class="v3-btn v3-btn-primary">Get your free first look &rarr;</a>
-          <button type="button" class="v3-btn v3-btn-secondary" id="openvideo" aria-haspopup="dialog">&#9654;&nbsp; See how it works</button>
+    <div class="gd-wrap gd-hero-grid">
+      <div class="gd-hero-copy">
+        <div class="gd-eyebrow">The AI Community Garden</div>
+        <h1>Have an idea? <em>Let&rsquo;s grow it.</em></h1>
+        <p class="gd-lead">A real person reads every idea. If yours is a fit, we&rsquo;ll send you a short video and a working first look at your app, free. No card needed.</p>
+        <div class="gd-actions">
+          <a href="/new-client" class="gd-btn gd-btn-dark">Get your free first look <span aria-hidden="true">&rarr;</span></a>
+          <button type="button" class="gd-link" id="openvideo" aria-haspopup="dialog"><span class="gd-play" aria-hidden="true">&#9654;</span> Watch how it works</button>
         </div>
         <p class="gd-note">Not every idea is a fit, and we will tell you honestly if yours is not.</p>
       </div>
-      <div>
-        <div class="gd-hero-card">
-          <img src="images/farmhand.jpg" width="1000" height="1094" alt="Farmhand, a friendly gardener holding a tablet beside a sign reading: A guided app builder for beginners. Follow simple steps, build your app, get guided support.">
-        </div>
-        <p class="gd-caption">Meet Farmhand, your friendly guide from first idea to a working app.</p>
+      <div class="gd-hero-visual">
+        <img src="images/hero.webp" width="1000" height="750" alt="Farmhand, a friendly gardener holding a tablet beside a raised garden bed with app screens growing among the plants">
+        <div class="gd-sticker">Hi, I&rsquo;m Farmhand.<br><strong>Let&rsquo;s build together.</strong></div>
       </div>
     </div>
   </section>
 
   <!-- How it works -->
-  <section class="v3-section v3-white" id="how">
-    <div class="v3-wrap">
-      <div class="v3-centered-head">
-        <div class="v3-eyebrow">How it works</div>
+  <section class="gd-section gd-how" id="how">
+    <div class="gd-wrap">
+      <div class="gd-head gd-center">
+        <span class="gd-kicker">How it works</span>
         <h2>From a few words to something you can click, and love.</h2>
+        <p>You bring the idea. We help with everything else.</p>
       </div>
-      <div class="gd-steps">
-        <div class="gd-step"><div class="gd-num">1</div><h3>Share your idea</h3><p>A short, friendly form: your name and email, what it should do and who it is for. That is all we need to start.</p></div>
-        <div class="gd-step"><div class="gd-num">2</div><h3>We say hello</h3><p>A real person reads your idea and writes back. If it is a fit, we get to work.</p></div>
-        <div class="gd-step"><div class="gd-num">3</div><h3>See it come to life</h3><p>We email you a short video and a link to your app, working, with sample data to click through. It stays open for 14 days, with no card needed.</p></div>
-        <div class="gd-step"><div class="gd-num">4</div><h3>Grow it with Farmhand</h3><p>Love it? Start a free 14-day trial. Your friendly guide asks the questions and you decide every change. Not for you? We delete everything.</p></div>
+      <div class="gd-journey">
+        <div class="gd-jstep">
+          <div class="gd-art"><img src="images/step-1.webp" width="420" height="560" loading="lazy" alt="A gardener with a lightbulb idea sketched on a notepad"><span class="gd-jnum">1</span></div>
+          <h3>Share your idea</h3>
+          <p>A short, friendly form: your name and email, what it should do and who it is for. That is all we need to start.</p>
+        </div>
+        <div class="gd-jstep">
+          <div class="gd-art"><img src="images/step-2.webp" width="420" height="560" loading="lazy" alt="A first version of an app on a small garden sign"><span class="gd-jnum">2</span></div>
+          <h3>See your first look</h3>
+          <p>A real person reads your idea. If it is a fit, we email you one link to a short video and your app, working with sample data. It stays open for 14 days, no card needed.</p>
+        </div>
+        <div class="gd-jstep">
+          <div class="gd-art"><img src="images/step-3.webp" width="420" height="560" loading="lazy" alt="A gardener tending a small app dashboard beside a plant"><span class="gd-jnum">3</span></div>
+          <h3>Grow it with Farmhand</h3>
+          <p>Love it? Start a free 14-day trial. Your friendly guide asks the questions and you decide every change. Not for you? We delete everything.</p>
+        </div>
+        <div class="gd-jstep">
+          <div class="gd-art"><img src="images/step-4.webp" width="420" height="560" loading="lazy" alt="A small market stall ready for customers"><span class="gd-jnum">4</span></div>
+          <h3>Move up when it is ready</h3>
+          <p>Try it with real data in The Greenhouse, then get ready for real customers in The Farmers&rsquo; Market.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Where to grow -->
-  <section class="v3-section v3-soft-green" id="plans">
-    <div class="v3-wrap">
-      <div class="v3-centered-head">
-        <div class="v3-eyebrow">Plans</div>
-        <h2>Three places to grow</h2>
-        <p>Start in The Patch. Move up only when your idea is ready.</p>
+  <section class="gd-section gd-plans" id="plans">
+    <div class="gd-wrap">
+      <div class="gd-head gd-split">
+        <div>
+          <span class="gd-kicker">Three places to grow</span>
+          <h2>Start where you are.<br>Grow when you&rsquo;re ready.</h2>
+        </div>
+        <p>Start in The Patch. Move up only when your idea is ready: there is a place for every stage.</p>
       </div>
-      <div class="gd-tiers">
-        <div class="gd-tier start">
-          <div class="gd-badge">Start here</div>
-          <h3>The Patch</h3>
-          <div class="gd-tag">For planting &amp; tinkering</div>
-          <img src="images/stage-patch.jpg" width="713" height="585" loading="lazy" alt="A young gardener planting a seed in The Patch">
-          <div class="gd-price">$24 <span>/ month</span></div>
-          <div class="gd-pricenote">First 14 days free</div>
-          <ul>
-            <li>Up to 3 ideas, each a working app</li>
-            <li>Farmhand guides you step by step</li>
-            <li>You plus one helper can work on it</li>
-            <li>Invite people to try it and give you feedback</li>
-            <li>Sign-in required for you and your guests</li>
-            <li>Ask for a copy of your work any time</li>
-          </ul>
-          <p class="gd-foot">Runs in business hours and wakes up when you visit. Sample data only.</p>
+      <div class="gd-grid">
+        <div class="gd-card patch">
+          <span class="gd-stage">Plant &middot; start here</span>
+          <div class="gd-visual"><img src="images/plan-patch.webp" width="520" height="520" loading="lazy" alt="A young seedling and a small app screen growing in a raised garden bed"></div>
+          <div class="gd-info">
+            <p class="gd-tag">For planting &amp; tinkering</p>
+            <h3>The Patch</h3>
+            <div class="gd-price">$24 <span>/ month</span></div>
+            <div class="gd-pricenote">First 14 days free</div>
+            <ul>
+              <li>Up to 3 ideas, each a working app</li>
+              <li>Farmhand guides you step by step</li>
+              <li>You plus one helper can work on it</li>
+              <li>Invite people to try it and give you feedback</li>
+              <li>Sign-in required for you and your guests</li>
+              <li>Ask for a copy of your work any time</li>
+            </ul>
+            <p class="gd-foot">Runs in business hours and wakes up when you visit. Sample data only.</p>
+            <a class="gd-arrow" href="/new-client">Get a free first look <span aria-hidden="true">&rarr;</span></a>
+          </div>
         </div>
-        <div class="gd-tier">
-          <h3>The Greenhouse</h3>
-          <div class="gd-tag">For testing with real use</div>
-          <img src="images/stage-greenhouse.jpg" width="712" height="585" loading="lazy" alt="A gardener tending a growing idea in The Greenhouse">
-          <div class="gd-price">$119 <span>/ month</span></div>
-          <div class="gd-pricenote">&nbsp;</div>
-          <ul>
-            <li>Real data and sign-in for your team</li>
-            <li>Your idea in its own walled-off space</li>
-            <li>Longer hours and more Farmhand time</li>
-            <li>Move up in one step with everything you built, and go back within 30 days if it is not right</li>
-            <li>Ask for deeper research and a business plan when you want them</li>
-          </ul>
-          <p class="gd-foot">When your idea is working and you are ready to use it for real.</p>
+        <div class="gd-card greenhouse">
+          <span class="gd-stage">Grow</span>
+          <div class="gd-visual"><img src="images/plan-greenhouse.webp" width="520" height="520" loading="lazy" alt="A glass greenhouse with healthy plants growing inside"></div>
+          <div class="gd-info">
+            <p class="gd-tag">For testing with real use</p>
+            <h3>The Greenhouse</h3>
+            <div class="gd-price">$119 <span>/ month</span></div>
+            <div class="gd-pricenote">&nbsp;</div>
+            <ul>
+              <li>Real data and sign-in for your team</li>
+              <li>Your idea in its own walled-off space</li>
+              <li>Longer hours and more Farmhand time</li>
+              <li>Move up in one step with everything you built, and go back within 30 days if it is not right</li>
+              <li>Ask for deeper research and a business plan when you want them</li>
+            </ul>
+            <p class="gd-foot">When your idea is working and you are ready to use it for real.</p>
+            <a class="gd-arrow" href="/new-client">Start with a free first look <span aria-hidden="true">&rarr;</span></a>
+          </div>
         </div>
-        <div class="gd-tier">
-          <h3>The Farmers' Market</h3>
-          <div class="gd-tag">For getting ready</div>
-          <img src="images/stage-market.jpg" width="713" height="585" loading="lazy" alt="A gardener at The Farmers' Market, ready for customers">
-          <div class="gd-price">$339 <span>/ month</span></div>
-          <div class="gd-pricenote">A small one-time move fee, agreed with you first</div>
-          <ul>
-            <li>Everything in The Greenhouse</li>
-            <li>Your own web address</li>
-            <li>A readiness checklist, done with you</li>
-            <li>Try it with one or two friendly businesses and turn what they say into changes</li>
-            <li>Marketing and extra help when you ask for it, quoted first</li>
-            <li>About an hour of our time each month</li>
-          </ul>
-          <p class="gd-foot">When you are ready for real customers.</p>
+        <div class="gd-card market">
+          <span class="gd-stage">Thrive</span>
+          <div class="gd-visual"><img src="images/plan-market.webp" width="520" height="520" loading="lazy" alt="A market stall with a striped awning, ready for customers"></div>
+          <div class="gd-info">
+            <p class="gd-tag">For getting ready</p>
+            <h3>The Farmers&rsquo; Market</h3>
+            <div class="gd-price">$339 <span>/ month</span></div>
+            <div class="gd-pricenote">A small one-time move fee, agreed with you first</div>
+            <ul>
+              <li>Everything in The Greenhouse</li>
+              <li>Your own web address, planned and checked with you</li>
+              <li>A readiness checklist, done with you</li>
+              <li>Try it with one or two friendly businesses and turn what they say into changes</li>
+              <li>Marketing and extra help when you ask for it, quoted first</li>
+              <li>About an hour of our time each month</li>
+            </ul>
+            <p class="gd-foot">When you are ready for real customers.</p>
+            <a class="gd-arrow" href="/new-client">Start with a free first look <span aria-hidden="true">&rarr;</span></a>
+          </div>
         </div>
       </div>
-      <p class="gd-caption" style="margin-top:26px">Need more in The Patch? Add more Farmhand time, hours or space any time.<br>Prices in US dollars. Launch pricing, and we will tell you before anything changes.</p>
+      <div class="gd-addons">
+        <div>
+          <h3>Need more room to grow?</h3>
+          <p>Ask us for more Farmhand time, longer hours or more space, any time.</p>
+        </div>
+        <a class="gd-arrow" href="/contact">Ask about add-ons <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <p class="gd-currency">Prices in US dollars. Launch pricing, and we will tell you before anything changes.</p>
+    </div>
+  </section>
+
+  <!-- Farmhand -->
+  <section class="gd-section gd-farmhand gd-fh" id="farmhand">
+    <div class="gd-wrap gd-fh-grid">
+      <div class="gd-fh-art"><img src="images/farmhand-helping.webp" width="1000" height="667" loading="lazy" alt="Farmhand and a builder crouched beside a garden bed, looking at an app screen together"></div>
+      <div class="gd-fh-copy">
+        <span class="gd-kicker">Meet your building partner</span>
+        <h2>Farmhand is here to help.</h2>
+        <p class="gd-fh-lead">Farmhand is an AI guide that helps you turn an idea into working software without learning to code first.</p>
+        <ul>
+          <li><span>01</span><div><b>Talk like yourself</b><p>No jargon. Just explain what you want to change.</p></div></li>
+          <li><span>02</span><div><b>See every change</b><p>Preview each change and decide which ones to keep. Nothing changes until you say yes.</p></div></li>
+          <li><span>03</span><div><b>Find the next step</b><p>Ask Farmhand for help deciding what to try next.</p></div></li>
+        </ul>
+        <a class="gd-arrow" href="#how">See how it works <span aria-hidden="true">&rarr;</span></a>
+      </div>
     </div>
   </section>
 
   <!-- Good to know -->
-  <section class="v3-section v3-white">
-    <div class="v3-wrap">
-      <div class="v3-centered-head">
-        <div class="v3-eyebrow">Good to know</div>
+  <section class="gd-section gd-know-sec">
+    <div class="gd-wrap">
+      <div class="gd-head gd-center">
+        <span class="gd-kicker">Good to know</span>
         <h2>A few plain promises</h2>
       </div>
       <div class="gd-know">
-        <div><strong>The Patch is for ideas and sample data</strong><p>Please do not enter real customer, health, children's or payment information there. Real data starts in The Greenhouse.</p></div>
+        <div><strong>The Patch is for ideas and sample data</strong><p>Please do not enter real customer, health, children&rsquo;s or payment information there. Real data starts in The Greenhouse.</p></div>
         <div><strong>Private to you and your guests</strong><p>Everyone signs in. You choose who you invite, and you can remove them at any time.</p></div>
         <div><strong>You own what you build</strong><p>It is yours. Ask for a copy whenever you like.</p></div>
         <div><strong>You decide what changes</strong><p>Farmhand suggests, and nothing changes in your app until you say yes.</p></div>
@@ -1930,16 +2073,15 @@ main{padding-top:0}
   </section>
 
   <!-- Final call -->
-  <section class="v3-final-cta">
-    <div class="v3-wrap v3-final-cta-inner">
-      <div>
-        <div class="v3-eyebrow">Ready when you are</div>
-        <h2>Ready to see your idea come to life?</h2>
-        <p>Tell us about it. If it fits, your first look lands in your inbox, free.</p>
-      </div>
-      <div class="v3-actions">
-        <a href="/new-client" class="v3-btn v3-btn-primary">Get your free first look &rarr;</a>
-      </div>
+  <section class="gd-cta">
+    <svg class="gd-sprout a" viewBox="0 0 110 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M55 100V45"/><path d="M55 60C35 60 20 48 18 30c22-2 36 8 37 30z" fill="currentColor" fill-opacity=".35"/><path d="M55 48C55 28 68 14 90 12c0 22-14 34-35 36z" fill="currentColor" fill-opacity=".35"/></svg>
+    <svg class="gd-sprout b" viewBox="0 0 110 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M55 100V45"/><path d="M55 60C35 60 20 48 18 30c22-2 36 8 37 30z" fill="currentColor" fill-opacity=".35"/><path d="M55 48C55 28 68 14 90 12c0 22-14 34-35 36z" fill="currentColor" fill-opacity=".35"/></svg>
+    <span class="gd-spark" aria-hidden="true">&#10022;</span>
+    <div class="gd-wrap">
+      <div class="gd-eyebrow">The first step is free</div>
+      <h2>Every great project<br>starts with an idea.</h2>
+      <p>Tell us about it. If it fits, your first look lands in your inbox, free.</p>
+      <a href="/new-client" class="gd-btn gd-btn-cream">Start growing yours <span aria-hidden="true">&rarr;</span></a>
     </div>
   </section>
 </main>
