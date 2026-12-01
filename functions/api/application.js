@@ -6,7 +6,9 @@
 //   3. Re-runs the domain checks itself, so the team sees a trustworthy result.
 //   4. Stores the application as a record, if a KV namespace is bound as APPLICATIONS.
 //   5. Emails the team at newclient@xleratorai.com.
-//   6. Sends a signed copy to Data Orchestrator for the Patch Factory (see ../lib/forward.js). Never blocks the applicant.
+//   6. Sends a signed copy to Data Orchestrator for the Patch Factory (see ../lib/forward.js): up to 3 tries, 20 seconds
+//      apart, because the receiver may be asleep. If all fail, the applicant still sees success and the garden alerts
+//      address is emailed (../lib/forward-alert.js).
 // It sends NO email to the applicant: they get a reference number on screen and we contact them.
 //
 // Secrets (Pages > Settings > Variables and Secrets): RESEND_API_KEY, TURNSTILE_SECRET_KEY.
@@ -16,6 +18,7 @@
 import { checkDomain } from '../lib/domain.js';
 import { validateApplication, buildTeamEmail, newId } from '../lib/application.js';
 import { forwardApplication } from '../lib/forward.js';
+import { alertForwardFailed } from '../lib/forward-alert.js';
 
 const TEAM_EMAIL = 'newclient@xleratorai.com';
 const FROM_EMAIL = 'XLeratorAI <noreply@xleratorai.com>';
@@ -44,7 +47,7 @@ async function sendEmail(apiKey, message) {
   return res.json();
 }
 
-export async function onRequestPost({ request, env, waitUntil }) {
+export async function onRequestPost({ request, env }) {
   let body;
   try { body = await request.json(); } catch (_) { return respond({ error: 'Invalid request.' }, 400); }
   if (!body || typeof body !== 'object') return respond({ error: 'Invalid request.' }, 400);
@@ -104,10 +107,20 @@ export async function onRequestPost({ request, env, waitUntil }) {
     return respond({ error: `Something went wrong sending your application. ${FALLBACK}`, stored }, 500);
   }
 
-  // The team has been told. Now hand the application to the Patch Factory. Not awaited by the applicant's
-  // response when waitUntil is available; either way a failure is logged and never shown to them.
-  const forward = forwardApplication(env, record);
-  if (typeof waitUntil === 'function') waitUntil(forward); else await forward;
+  // The team has been told. Now hand the application to the Patch Factory. The container that receives it sleeps when
+  // idle and the first request wakes it (about 26 seconds, with a 502 meanwhile), so this tries up to 3 times, 20
+  // seconds apart, and the applicant's page waits for it ("Sending…", with a note after a few seconds). It is
+  // awaited on purpose: a background task is cut off about 30 seconds after the reply.
+  // If every try fails, the applicant still sees success (the team has the application); a person is emailed at the
+  // garden alerts address, and the stored record is marked so it can be found.
+  const result = await forwardApplication(env, record);
+  if (!result.sent && result.reason !== 'not-configured') {
+    await alertForwardFailed(env, record, result);
+    if (stored) {
+      try { await env.APPLICATIONS.put(`application:${id}`, JSON.stringify({ ...record, status: 'not-forwarded', forwardReason: result.reason, forwardAttempts: result.attempts })); }
+      catch (err) { console.error('Could not mark the application record as not forwarded:', err); }
+    }
+  }
   return respond({ success: true, id });
 }
 

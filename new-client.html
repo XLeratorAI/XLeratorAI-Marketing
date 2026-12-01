@@ -2297,6 +2297,8 @@ document.addEventListener('DOMContentLoaded', function() {
     var payload = collect(); payload.turnstileToken = tsToken;
     var btn = $('ncSubmit'), label = btn.textContent;
     btn.disabled = true; btn.textContent = 'Sending…'; statusMsg('');
+    // Our servers sleep when nobody has used them for a while; the first send can take up to a minute. Say so, so nobody gives up or sends twice.
+    var slowNote = setTimeout(function () { statusMsg('Still sending. Our servers wake up when they have not been used for a while, so this can take up to a minute. Please keep this page open and do not press Send again.'); }, 6000);
     fetch('/api/application', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
       .then(function (res) { return res.json().catch(function () { return {}; }).then(function (data) { return { ok: res.ok, data: data }; }); })
       .then(function (r) {
@@ -2313,7 +2315,7 @@ document.addEventListener('DOMContentLoaded', function() {
         statusMsg(r.data.error || 'Something went wrong. Please try again, or email newclient@xleratorai.com.', true);
       })
       .catch(function () { statusMsg('We could not send your request. Please try again, or email newclient@xleratorai.com.', true); })
-      .then(function () { btn.disabled = false; btn.textContent = label; if (window.turnstile && tsId !== null) { try { window.turnstile.reset(tsId); } catch (_) {} } tsToken = ''; });
+      .then(function () { clearTimeout(slowNote); btn.disabled = false; btn.textContent = label; if (window.turnstile && tsId !== null) { try { window.turnstile.reset(tsId); } catch (_) {} } tsToken = ''; });
   }
 
   // ---------- wire everything up ----------
@@ -2321,7 +2323,10 @@ document.addEventListener('DOMContentLoaded', function() {
   $('ncNext').addEventListener('click', next);
   $('ncBack').addEventListener('click', function () { show(cur - 1); save(); });
   $('ncClear').addEventListener('click', function () { forget(); location.reload(); });
-  form.addEventListener('input', function () { syncUI(); save(); });
+  // The first time a person types, quietly wake our servers so they are awake by the time Send is pressed. Sends no data.
+  var warmed = false;
+  function warm() { if (warmed || location.protocol === 'file:') return; warmed = true; try { fetch('/api/warm', { method: 'POST', keepalive: true }).catch(function () {}); } catch (_) {} }
+  form.addEventListener('input', function () { warm(); syncUI(); save(); });
   form.addEventListener('change', function () { syncUI(); save(); });
   $('ncPrint').addEventListener('click', function () { window.print(); });
   $('ncDownload').addEventListener('click', function () {

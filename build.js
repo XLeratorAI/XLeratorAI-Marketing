@@ -12,7 +12,7 @@ const OUT = path.join(ROOT, 'dist');
 // Top-level names that are not part of the public site.
 // Every dot-file or dot-folder is also skipped (.env, .dev.vars, .git, .wrangler ...), except .well-known.
 const SKIP = new Set([
-  'node_modules', 'dist', 'functions', 'api',
+  'node_modules', 'dist', 'functions', 'api', 'tests',
   'package.json', 'package-lock.json', 'README.md', 'build.js',
 ]);
 const skipped = (name) => SKIP.has(name) || (name.startsWith('.') && name !== '.well-known');
