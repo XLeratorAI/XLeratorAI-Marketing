@@ -1922,7 +1922,7 @@ body.v3-home {
 <section class="nc-hero"><div class="v3-wrap">
 <div class="v3-eyebrow">THE AI COMMUNITY GARDEN</div>
 <h1>Let&rsquo;s bring your idea to life.<br/><span>Tell us about it.</span></h1>
-<p class="nc-lead">A real person reads every idea. If it fits, we send you a short video and a working first look of your app, free. No cost, no card, just your idea, alive.</p>
+<p class="nc-lead">We review your idea. If it passes, you pick your first features and we build a working first look of your app, free. No cost, no card, just your idea, alive.</p>
 </div></section>
 
 <section class="v3-section nc-main"><div class="v3-wrap nc-grid">
@@ -1930,7 +1930,7 @@ body.v3-home {
 <aside class="nc-side" aria-labelledby="ncNotesTitle">
 <h2 id="ncNotesTitle">Before you start</h2>
 <ul>
-<li><strong>A person reads this.</strong> We reply ourselves. When you finish, you get a reference number on screen: keep it.</li>
+<li><strong>Check your email.</strong> A few minutes after you send, we email you a link to your private page. You also get a reference number on screen: keep it.</li>
 <li><strong>Please do not type</strong> passwords, keys, account numbers or ID numbers anywhere on this form.</li>
 <li><strong>Your answers</strong> are used only to review your request and to contact you. We do not sell them. <a href="/privacy" target="_blank" rel="noopener">Read the privacy notice</a>.</li>
 </ul>
@@ -1947,7 +1947,7 @@ body.v3-home {
 <div class="nc-draft" id="ncDraft" hidden><span>We saved your answers in this browser so a refresh will not lose them.</span><button type="button" class="nc-link" id="ncClear">Clear them</button></div>
 
 <form id="ncForm" novalidate autocomplete="on">
-<p class="nc-trap" aria-hidden="true"><label>Leave this empty <input type="text" name="companyWebsite" tabindex="-1" autocomplete="off"/></label></p>
+
 
 <!-- 1 ABOUT YOU -->
 <fieldset class="nc-step" data-step="1" data-name="About you">
@@ -2001,8 +2001,8 @@ body.v3-home {
 <div class="nc-ref" id="ncRef"></div>
 <p class="nc-help"><strong>Please keep this number.</strong> You can print or save this page.</p>
 <ol>
-<li><strong>A real person reads it,</strong> and writes back to you at <strong id="ncDoneEmail"></strong>.</li>
-<li><strong>If it fits,</strong> we bring it to life and send you a short video and a working first look of your app. Exciting!</li>
+<li><strong>Check your email</strong> at <strong id="ncDoneEmail"></strong> in a few minutes for your private page, where you can add documents.</li>
+<li><strong>If your idea passes,</strong> you pick your first features and we build your first look, with a short video to follow. Exciting!</li>
 </ol>
 <div class="nc-actions"><button type="button" class="nc-btn" id="ncPrint">Print or save this page</button><button type="button" class="nc-btn" id="ncDownload">Download my answers (.txt)</button></div>
 <dl class="nc-summary" id="ncDoneSummary" style="margin-top:22px"></dl>
@@ -2239,7 +2239,7 @@ document.addEventListener('DOMContentLoaded', function() {
     try {
       var d = { step: cur, f: {} };
       [].slice.call(form.elements).forEach(function (x) {
-        if (!x.name || x.name === 'companyWebsite' || x.name === 'agree') return;
+        if (!x.name || x.name === 'agree') return;
         if (x.type === 'radio') { if (x.checked) d.f[x.name] = x.value; }
         else if (x.type === 'checkbox') { d.f[x.name] = d.f[x.name] || []; if (x.checked) d.f[x.name].push(x.value); }
         else d.f[x.name] = x.value;
@@ -2273,7 +2273,7 @@ document.addEventListener('DOMContentLoaded', function() {
     return {
       yourName: val('yourName'), email: val('email'), companyName: val('companyName'),
       appName: val('appName'), idea: val('idea'), audience: val('audience'), privateInfo: val('privateInfo'), notes: val('notes'),
-      agree: box('agree'), companyWebsite: val('companyWebsite')
+      agree: box('agree')
     };
   }
   function statusMsg(msg, isErr) { var s = $('ncStatus'); s.textContent = msg; s.className = 'nc-status' + (isErr ? ' error' : ''); }

@@ -52,8 +52,8 @@ export async function onRequestPost({ request, env }) {
   try { body = await request.json(); } catch (_) { return respond({ error: 'Invalid request.' }, 400); }
   if (!body || typeof body !== 'object') return respond({ error: 'Invalid request.' }, 400);
 
-  // Hidden trap field: people never see it, bots fill it. Look successful, do nothing.
-  if (str(body.companyWebsite)) return respond({ success: true, id: newId() });
+  // No hidden "trap" field here: browser autofill filled the old one, so real people were thanked and their application
+  // was thrown away. Bots are stopped by the security check below.
 
   const { clean, errors } = validateApplication(body);
   if (Object.keys(errors).length) {

@@ -9,11 +9,11 @@ import { onRequestPost } from '../functions/api/application.js';
 const BODY = {
   yourName: 'John Parker', email: 'john+tale@example.test', companyName: 'John Parker LLC', appName: 'Tell-a-Tale',
   idea: 'A children’s storybook where each child is the hero of the story.', audience: 'Parents of children aged 3 to 8',
-  privateInfo: 'no', notes: '', agree: true, companyWebsite: '', turnstileToken: 'tok',
+  privateInfo: 'no', notes: '', agree: true, turnstileToken: 'tok',
 };
 const ENV = { TURNSTILE_SECRET_KEY: 't', RESEND_API_KEY: 'r', PATCH_FACTORY_URL: 'https://demo.example.test/api/do/intake/new-client', PATCH_FACTORY_SECRET: 's' };
 
-function run(intakeAnswers, { env = ENV } = {}) {
+function run(intakeAnswers, { env = ENV, body = BODY } = {}) {
   const realFetch = globalThis.fetch;
   const realTimeout = globalThis.setTimeout;
   const log = { intake: 0, emails: [], waits: 0 };
@@ -30,7 +30,7 @@ function run(intakeAnswers, { env = ENV } = {}) {
     }
     return new Response('{}', { status: 404 }); // domain lookups and anything else: no answer
   };
-  const request = new Request('https://xleratorai.com/api/application', { method: 'POST', body: JSON.stringify(BODY) });
+  const request = new Request('https://xleratorai.com/api/application', { method: 'POST', body: JSON.stringify(body) });
   return onRequestPost({ request, env }).then(async (res) => ({ res, json: await res.json(), log }))
     .finally(() => { globalThis.fetch = realFetch; globalThis.setTimeout = realTimeout; });
 }
@@ -68,5 +68,12 @@ test('a website that is not set up for the Factory sends nothing and alerts nobo
   const { json, log } = await run([200], { env: { TURNSTILE_SECRET_KEY: 't', RESEND_API_KEY: 'r' } });
   assert.equal(json.success, true);
   assert.equal(log.intake, 0);
+  assert.equal(log.emails.length, 1);
+});
+
+test('an autofilled leftover field never throws a real application away', async () => {
+  const { json, log } = await run([200], { body: { ...BODY, companyWebsite: 'https://example.test' } });
+  assert.equal(json.success, true);
+  assert.equal(log.intake, 1);
   assert.equal(log.emails.length, 1);
 });
