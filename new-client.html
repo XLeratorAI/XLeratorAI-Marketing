@@ -1940,6 +1940,7 @@ body.v3-home {
 <noscript><p class="nc-note care">This form needs JavaScript. Please turn it on, or write to <a href="mailto:newclient@xleratorai.com">newclient@xleratorai.com</a>.</p></noscript>
 
 <div id="ncForm-wrap">
+<div class="nc-note care" id="ncFull" hidden role="status" style="margin-bottom:18px"><strong>Sorry, we&rsquo;re at capacity right now.</strong> If you leave your email, we will contact you when we have an opening. Fill in the form and we will save your idea and your place.</div>
 <div class="nc-progress" aria-live="polite">
 <div class="nc-progress-top"><span id="ncStepLabel">Step 1 of 3</span><span id="ncStepName">About you</span></div>
 <div class="nc-bar"><i id="ncBar"></i></div>
@@ -1996,11 +1997,12 @@ body.v3-home {
 
 <div class="nc-done" id="ncDone" hidden tabindex="-1">
 <div class="v3-eyebrow green-label">RECEIVED</div>
-<h2>Your idea has arrived. Thank you!</h2>
+<h2 id="ncDoneTitle">Your idea has arrived. Thank you!</h2>
 <p class="nc-help" style="margin-bottom:6px">Your reference number:</p>
 <div class="nc-ref" id="ncRef"></div>
 <p class="nc-help"><strong>Please keep this number.</strong> You can print or save this page.</p>
-<ol>
+<p class="nc-help" id="ncDoneWait" hidden>We&rsquo;re at capacity right now, so your idea is on our list. We will email <strong id="ncDoneWaitEmail"></strong> when we have an opening.</p>
+<ol id="ncDoneSteps">
 <li><strong>Check your email</strong> at <strong id="ncDoneEmail"></strong> in a few minutes for your private page, where you can add documents.</li>
 <li><strong>If your idea passes,</strong> you pick your first features and we build your first look, with a short video to follow. Exciting!</li>
 </ol>
@@ -2282,6 +2284,12 @@ document.addEventListener('DOMContentLoaded', function() {
     forget();
     $('ncRef').textContent = id;
     $('ncDoneEmail').textContent = payload.email;
+    if (full) {
+      $('ncDoneTitle').textContent = 'You are on the list. Thank you!';
+      $('ncDoneWaitEmail').textContent = payload.email;
+      setHidden($('ncDoneSteps'), true);
+      setHidden($('ncDoneWait'), false);
+    }
     fillSummary($('ncDoneSummary'), false);
     setHidden($('ncForm-wrap'), true);
     setHidden($('ncDone'), false);
@@ -2328,6 +2336,16 @@ document.addEventListener('DOMContentLoaded', function() {
   function warm() { if (warmed || location.protocol === 'file:') return; warmed = true; try { fetch('/api/warm', { method: 'POST', keepalive: true }).catch(function () {}); } catch (_) {} }
   form.addEventListener('input', function () { warm(); syncUI(); save(); });
   form.addEventListener('change', function () { syncUI(); save(); });
+  // Are we taking new first looks? Asked once, when a person first moves or types (not when a robot merely loads the page). No answer means yes.
+  var full = false, asked = false;
+  function askCapacity() {
+    if (asked || location.protocol === 'file:') return; asked = true;
+    fetch('/api/capacity').then(function (res) { return res.json(); }).then(function (data) {
+      if (!data || data.open !== false) return;
+      full = true; setHidden($('ncFull'), false); $('ncSubmit').textContent = 'Save my place';
+    }).catch(function () {});
+  }
+  ['pointerdown', 'pointermove', 'keydown', 'touchstart'].forEach(function (name) { window.addEventListener(name, askCapacity, { once: true, passive: true }); });
   $('ncPrint').addEventListener('click', function () { window.print(); });
   $('ncDownload').addEventListener('click', function () {
     var id = $('ncDone').getAttribute('data-ref') || '';
