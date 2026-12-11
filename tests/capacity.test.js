@@ -17,7 +17,7 @@ function setup(answer) {
   return { calls, restore: () => { globalThis.fetch = realFetch; globalThis.caches = realCaches; } };
 }
 
-const ask = async (env = ENV) => (await onRequestGet({ env })).json();
+const ask = async (env = ENV) => (await onRequestGet({ env, sleep: async () => {} })).json();
 
 test('it passes on a "full" answer and remembers it, so the Factory is asked once', async () => {
   const s = setup(() => new Response('{"open":false}'));
@@ -28,20 +28,30 @@ test('it passes on a "full" answer and remembers it, so the Factory is asked onc
   } finally { s.restore(); }
 });
 
-for (const [why, answer] of [
-  ['a sleeping container', () => new Response('bad gateway', { status: 502 })],
-  ['a network failure', () => { throw new Error('offline'); }],
-  ['nonsense', () => new Response('{"open":"no"}')],
+for (const [why, answer, tries] of [
+  ['a container that never wakes', () => new Response('waking up', { status: 503 }), 4],
+  ['a network failure', () => { throw new Error('offline'); }, 4],
+  ['a wrong address', () => new Response('no', { status: 404 }), 1],
+  ['nonsense', () => new Response('{"open":"no"}'), 1],
 ]) {
   test(`${why} counts as open and is not remembered`, async () => {
     const s = setup(answer);
     try {
       assert.deepEqual(await ask(), { open: true });
       assert.deepEqual(await ask(), { open: true });
-      assert.equal(s.calls.length, 2);
+      assert.equal(s.calls.length, tries * 2);
     } finally { s.restore(); }
   });
 }
+
+test('it waits for a sleeping container to wake, then passes on its answer', async () => {
+  let n = 0;
+  const s = setup(() => (++n < 3 ? new Response('waking up', { status: 503 }) : new Response('{"open":false}')));
+  try {
+    assert.deepEqual(await ask(), { open: false });
+    assert.equal(s.calls.length, 3);
+  } finally { s.restore(); }
+});
 
 test('with no Factory set up it is open and calls nothing', async () => {
   const s = setup(() => new Response('{"open":false}'));
