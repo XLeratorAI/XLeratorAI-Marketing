@@ -6,8 +6,8 @@
 //   3. Re-runs the domain checks itself, so the team sees a trustworthy result.
 //   4. Stores the application as a record, if a KV namespace is bound as APPLICATIONS.
 //   5. Emails the team at newclient@xleratorai.com.
-//   6. Sends a signed copy to Data Orchestrator for the Patch Factory (see ../lib/forward.js): up to 3 tries, 20 seconds
-//      apart, because the receiver may be asleep. If all fail, the applicant still sees success and the garden alerts
+//   6. Sends a signed copy to Data Orchestrator for the Patch Factory (see ../lib/forward.js): tries every 8 seconds for
+//      up to about 100 seconds, because the receiver may be asleep and slow to wake. If all fail, the applicant still sees success and the garden alerts
 //      address is emailed (../lib/forward-alert.js).
 // It sends NO email to the applicant: they get a reference number on screen and we contact them.
 //
@@ -108,8 +108,8 @@ export async function onRequestPost({ request, env }) {
   }
 
   // The team has been told. Now hand the application to the Patch Factory. The container that receives it sleeps when
-  // idle and the first request wakes it (about 26 seconds, with a 502 meanwhile), so this tries up to 3 times, 20
-  // seconds apart, and the applicant's page waits for it ("Sending…", with a note after a few seconds). It is
+  // idle and the first request wakes it (about 26 seconds, over 70 when its image must be pulled again, with a 502 or 503
+  // meanwhile), so this tries every 8 seconds for up to about 100 seconds, and the applicant's page waits for it ("Sending…", with a note after a few seconds). It is
   // awaited on purpose: a background task is cut off about 30 seconds after the reply.
   // If every try fails, the applicant still sees success (the team has the application); a person is emailed at the
   // garden alerts address, and the stored record is marked so it can be found.

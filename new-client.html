@@ -2328,14 +2328,22 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // ---------- wire everything up ----------
   form.addEventListener('submit', function (e) { e.preventDefault(); if (cur < last) next(); else send(); });
-  $('ncNext').addEventListener('click', next);
-  $('ncBack').addEventListener('click', function () { show(cur - 1); save(); });
+  $('ncNext').addEventListener('click', function () { warm(); next(); });
+  $('ncBack').addEventListener('click', function () { warm(); show(cur - 1); save(); });
   $('ncClear').addEventListener('click', function () { forget(); location.reload(); });
-  // The first time a person types, quietly wake our servers so they are awake by the time Send is pressed. Sends no data.
-  var warmed = false;
-  function warm() { if (warmed || location.protocol === 'file:') return; warmed = true; try { fetch('/api/warm', { method: 'POST', keepalive: true }).catch(function () {}); } catch (_) {} }
+  // While a person is typing, quietly keep our servers awake so they are awake when Send is pressed (they go to sleep after
+  // a few minutes of quiet, and a long form takes longer). At most one call every 4 minutes, only while the page is in view
+  // and only after a person has typed or moved on. Sends no data.
+  var lastWarm = 0;
+  function warm() {
+    if (location.protocol === 'file:' || document.hidden) return;
+    var t = Date.now();
+    if (t - lastWarm < 240000) return;
+    lastWarm = t;
+    try { fetch('/api/warm', { method: 'POST', keepalive: true }).catch(function () {}); } catch (_) {}
+  }
   form.addEventListener('input', function () { warm(); syncUI(); save(); });
-  form.addEventListener('change', function () { syncUI(); save(); });
+  form.addEventListener('change', function () { warm(); syncUI(); save(); });
   // Are we taking new first looks? Asked once, when a person first moves or types (not when a robot merely loads the page). No answer means yes.
   var full = false, asked = false;
   function askCapacity() {

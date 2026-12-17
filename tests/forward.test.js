@@ -20,9 +20,11 @@ function scripted(...answers) {
   };
   return { fetchImpl, calls };
 }
+// A sleep that records the wait and moves a pretend clock forward by it (a try that answers at once takes no time).
 function clockedSleeps() {
   const sleeps = [];
-  return { sleeps, sleepImpl: async (ms) => { sleeps.push(ms); } };
+  let t = 0;
+  return { sleeps, clock: () => t, sleepImpl: async (ms) => { sleeps.push(ms); t += ms; } };
 }
 
 test('a first try that works sends once and waits for nothing', async () => {
@@ -43,13 +45,35 @@ test('a container that is asleep (502, 502, then up) is tried 3 times with a wai
   assert.deepEqual(sleeps, [20000, 20000]);
 });
 
-test('three cold failures give up and say why, with no wait after the last try', async () => {
+test('cold failures are tried again until the time budget is used, then give up and say why, with no wait after the last try', async () => {
   const { fetchImpl, calls } = scripted(502);
-  const { sleeps, sleepImpl } = clockedSleeps();
-  const r = await forwardApplication(ENV, RECORD, { fetchImpl, sleepImpl });
-  assert.deepEqual(r, { sent: false, reason: 'status-502', attempts: 3 });
-  assert.equal(calls.length, 3);
-  assert.equal(sleeps.length, 2);
+  const { sleeps, sleepImpl, clock } = clockedSleeps();
+  const r = await forwardApplication(ENV, RECORD, { fetchImpl, sleepImpl, clock, waitMs: 8000, budgetMs: 100000 });
+  assert.equal(r.sent, false);
+  assert.equal(r.reason, 'status-502');
+  assert.equal(r.attempts, calls.length);
+  assert.equal(sleeps.length, calls.length - 1);
+  const waited = sleeps.reduce((a, b) => a + b, 0);
+  assert.ok(waited <= 100000 && waited >= 80000, `waited ${waited}`);
+});
+
+test('a container that needs 75 seconds to wake (the 2026-12-17 case) is still reached', async () => {
+  // Every try before the 75-second mark is refused with 503; the pretend clock only moves while the code waits.
+  const calls = [];
+  let t = 0;
+  const fetchImpl = async (url, init) => { calls.push(t); return t >= 75000 ? { ok: true, status: 200 } : { ok: false, status: 503 }; };
+  const r = await forwardApplication(ENV, RECORD, { fetchImpl, clock: () => t, sleepImpl: async (ms) => { t += ms; } });
+  assert.equal(r.sent, true);
+  assert.ok(r.attempts > 3);
+});
+
+test('a try that hangs is cut off at the time left, so the whole hand-off stays inside the budget', async () => {
+  const timeouts = [];
+  let t = 0;
+  const fetchImpl = async (url, init) => { timeouts.push(init.signal ? 'signal' : 'none'); t += 15000; throw new Error('timed out'); };
+  const r = await forwardApplication(ENV, RECORD, { fetchImpl, clock: () => t, sleepImpl: async (ms) => { t += ms; } });
+  assert.equal(r.sent, false);
+  assert.ok(t <= 100000 + 15000, `used ${t}`);
 });
 
 test('a network error or timeout counts as asleep and is tried again', async () => {
@@ -72,10 +96,10 @@ test('a refusal that is not about sleeping (401, 400, 413) is not tried again', 
 
 test('503 (asleep, or intake not set up) is tried again', async () => {
   const { fetchImpl, calls } = scripted(503);
-  const { sleepImpl } = clockedSleeps();
-  const r = await forwardApplication(ENV, RECORD, { fetchImpl, sleepImpl });
-  assert.equal(r.attempts, 3);
-  assert.equal(calls.length, 3);
+  const { sleepImpl, clock } = clockedSleeps();
+  const r = await forwardApplication(ENV, RECORD, { fetchImpl, sleepImpl, clock });
+  assert.ok(r.attempts > 3);
+  assert.equal(calls.length, r.attempts);
 });
 
 test('every try is signed again, so a late try is not older than the receiver allows', async () => {
