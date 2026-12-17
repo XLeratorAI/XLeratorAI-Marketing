@@ -23,3 +23,13 @@ An unlisted, `noindex` page (`new-client.html`) where a prospective client appli
 - **Sensitive answers.** Ticking health, children, ID numbers, other people's accounts, or storing card or bank details yourselves puts `[SENSITIVE]` in the subject and a red banner in the email. Those applications are reviewed first. Taking payments through a provider (Stripe, Square) is recorded in the email but is not flagged.
 - **Draft saving.** The page keeps unsent answers in the browser's local storage (never the security check or passwords) and clears them on submit.
 - **Privacy notice.** `privacy.html` (served at `/privacy`, also noindex for now) is linked from the form's notes, the agree tick-box and the footer of these two pages. It describes what we collect, the providers (Cloudflare, Resend, Google Workspace, public lookup services, Google Fonts), retention (12 months for applications not taken forward, 24 months for contact messages) and how to ask for removal (info@xleratorai.com, within 30 days). Keep it in step with what the code really does, and have a lawyer read it before the pages are linked publicly.
+
+## Farmhand (the AI helper on the forms): Phase 0
+
+Plan: `Patch Automation\Master Plan\Farmhand-Comes-Alive\` (Documents repo, not here). Nothing here is visible to visitors yet.
+
+- `functions/lib/farmhand.js`: the build switch (`farmhandMode`) and one plain call to the Anthropic Messages API (`askAnthropic`). Provider error bodies are never passed on.
+- `functions/api/farmhand-config.js` (`/api/farmhand-config`): answers `{ mode: "off" | "test" | "on" }` from the Pages variable `FARMHAND_MODE`. Unset or unknown means `off`.
+- `functions/api/farmhand-ping.js` (`/api/farmhand-ping`): owner-only connection test. It returns 404 unless `FARMHAND_PING_SECRET` is set, needs that value in the header `x-farmhand-ping`, and sends one fixed tiny message. Remove the secret or the file once Farmhand's own endpoint exists.
+- Pages settings: `ANTHROPIC_API_KEY` (secret), `FARMHAND_MODE`, `FARMHAND_MODEL`, `FARMHAND_PING_SECRET` (secret). Later phases add a KV binding for counters and a second Turnstile widget.
+- Rule for every phase: with `FARMHAND_MODE=off` the forms behave exactly as before, and Farmhand never sends a form or ticks the agreement for a person.
