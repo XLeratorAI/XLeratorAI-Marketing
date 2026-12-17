@@ -1,0 +1,68 @@
+/* Farmhand, the AI helper on the New Client form. Loaded by /farmhand/farmhand.js only when he is switched on. */
+.fh, .fh * { box-sizing: border-box; }
+.fh { --fh-green: #3f6b3f; --fh-green-deep: #2f5230; --fh-sage: #eef4ea; --fh-line: #d9e3d3; --fh-ink: #0f1f38; --fh-muted: #5a6e8a;
+  position: fixed; right: 20px; bottom: 20px; z-index: 9998; width: 368px; max-width: calc(100vw - 24px); max-height: min(640px, calc(100vh - 40px));
+  display: flex; flex-direction: column; background: #fff; border: 1px solid var(--fh-line); border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(15, 31, 56, .22); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fh-ink); overflow: hidden; }
+.fh[hidden] { display: none; }
+
+.fh-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--fh-green); color: #fff; }
+.fh-head b { display: block; font-size: 16px; line-height: 1.2; }
+.fh-head small { display: block; font-size: 12px; opacity: .85; }
+.fh-head .fh-grow { flex: 1; min-width: 0; }
+.fh-av { flex: none; width: 44px; height: 44px; border-radius: 50%; background: #f6f3ea url("/garden/images/hero.webp") no-repeat; background-size: 250px auto; background-position: -38px -2px; border: 2px solid rgba(255, 255, 255, .8); }
+.fh-av.sm { width: 30px; height: 30px; background-size: 170px auto; background-position: -26px -1px; border-width: 1px; }
+.fh-x { flex: none; width: 32px; height: 32px; border: 0; border-radius: 8px; background: rgba(255, 255, 255, .16); color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
+.fh-x:hover, .fh-x:focus-visible { background: rgba(255, 255, 255, .3); outline: 2px solid #fff; outline-offset: 1px; }
+
+.fh-banner { padding: 7px 14px; background: #fff4d6; color: #6b4e00; font-size: 13px; border-bottom: 1px solid #f0dca0; }
+
+.fh-log { flex: 1; min-height: 120px; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: #fcfdfb; }
+.fh-msg { max-width: 88%; padding: 9px 12px; border-radius: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.fh-msg.bot { align-self: flex-start; background: var(--fh-sage); border: 1px solid var(--fh-line); border-top-left-radius: 4px; }
+.fh-msg.me { align-self: flex-end; background: var(--fh-ink); color: #fff; border-top-right-radius: 4px; }
+.fh-msg.sys { align-self: center; max-width: 96%; background: transparent; color: var(--fh-muted); font-size: 13px; text-align: center; padding: 2px 6px; }
+.fh-dots span { display: inline-block; width: 7px; height: 7px; margin: 0 2px; border-radius: 50%; background: var(--fh-green); opacity: .35; animation: fh-bob 1s infinite ease-in-out; }
+.fh-dots span:nth-child(2) { animation-delay: .15s; } .fh-dots span:nth-child(3) { animation-delay: .3s; }
+@keyframes fh-bob { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+
+.fh-btns { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 14px 12px; background: #fcfdfb; }
+.fh-btn { border: 1px solid var(--fh-green); background: #fff; color: var(--fh-green-deep); border-radius: 999px; padding: 8px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+.fh-btn.primary { background: var(--fh-green); color: #fff; }
+.fh-btn:hover { background: var(--fh-green-deep); color: #fff; }
+.fh-btn:focus-visible, .fh-send:focus-visible, .fh-link:focus-visible, .fh-chip:focus-visible, .fh-in textarea:focus-visible { outline: 3px solid #1f7bff; outline-offset: 2px; }
+
+.fh-in { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--fh-line); background: #fff; }
+.fh-in[hidden], .fh-btns[hidden] { display: none; }
+.fh-in textarea { flex: 1; min-height: 40px; max-height: 110px; resize: none; border: 1px solid #c7d3c2; border-radius: 12px; padding: 9px 11px; font: inherit; color: var(--fh-ink); }
+.fh-send { flex: none; border: 0; border-radius: 12px; padding: 0 16px; background: var(--fh-green); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.fh-send:disabled, .fh-in textarea:disabled { opacity: .55; cursor: not-allowed; }
+
+.fh-foot { padding: 8px 14px 12px; border-top: 1px solid var(--fh-line); background: #fff; font-size: 12.5px; color: var(--fh-muted); }
+.fh-foot p { margin: 0 0 6px; }
+.fh-link { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: #1f5fcc; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+
+/* The corner switch that brings him back */
+.fh-chip { position: fixed; right: 20px; bottom: 20px; z-index: 9997; display: inline-flex; align-items: center; gap: 10px; padding: 7px 10px 7px 8px; border: 1px solid #d9e3d3; border-radius: 999px;
+  background: #fff; color: #0f1f38; font: 600 14px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; box-shadow: 0 8px 26px rgba(15, 31, 56, .2); cursor: pointer; }
+.fh-chip[hidden] { display: none; }
+.fh-track { position: relative; width: 38px; height: 22px; border-radius: 999px; background: #b8c3b4; transition: background .15s; }
+.fh-track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.fh-chip[aria-checked="true"] .fh-track { background: #3f6b3f; }
+.fh-chip[aria-checked="true"] .fh-track::after { transform: translateX(16px); }
+
+/* A box Farmhand just filled in */
+.fh-flash { animation: fh-flash 2.2s ease-out; border-radius: 10px; }
+@keyframes fh-flash { 0% { background: #dff0d8; box-shadow: 0 0 0 5px #dff0d8; } 100% { background: transparent; box-shadow: 0 0 0 5px transparent; } }
+
+.fh-rehearse { position: fixed; left: 0; right: 0; top: 0; z-index: 9999; padding: 8px 14px; background: #fff4d6; color: #6b4e00; text-align: center; font: 600 14px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; border-bottom: 1px solid #f0dca0; }
+
+/* While Farmhand is open the page makes room for him instead of hiding the form behind him:
+   beside the form on wide screens, under it on narrow ones. */
+@media (min-width: 1100px) { body.fh-open { padding-right: 400px; } }
+@media (max-width: 1099px) {
+  .fh { right: 8px; left: 8px; bottom: 8px; width: auto; max-width: none; height: min(430px, 58vh); max-height: none; }
+  body.fh-open { padding-bottom: min(450px, 62vh); }
+  .fh-chip { right: 12px; bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .fh-flash, .fh-dots span, .fh-track, .fh-track::after { animation: none; transition: none; } }

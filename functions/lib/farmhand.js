@@ -29,13 +29,18 @@ const API_VERSION = '2023-06-01';
 // One plain call to the Messages API. Returns { text, usage: { input, output }, model }.
 // On failure it throws an Error with .status (the HTTP status, or 0 for a timeout or network error).
 // It never puts the provider's reply body into the error, so nothing from it can leak to a visitor.
-export async function askAnthropic({ apiKey, model, system, messages, maxTokens = 300, timeoutMs = 20000 }) {
+// Optional: tools + toolChoice make the model answer through one named tool, so its answer is structured data
+// (returned as toolInput) instead of free text.
+export async function askAnthropic({ apiKey, model, system, messages, maxTokens = 300, timeoutMs = 20000, tools, toolChoice }) {
+  const payload = { model, max_tokens: maxTokens, system, messages };
+  if (tools) payload.tools = tools;
+  if (toolChoice) payload.tool_choice = toolChoice;
   let res;
   try {
     res = await fetch(API_URL, {
       method: 'POST',
       headers: { 'x-api-key': apiKey, 'anthropic-version': API_VERSION, 'content-type': 'application/json' },
-      body: JSON.stringify({ model, max_tokens: maxTokens, system, messages }),
+      body: JSON.stringify(payload),
       signal: AbortSignal.timeout(timeoutMs),
     });
   } catch (_) {
@@ -43,6 +48,8 @@ export async function askAnthropic({ apiKey, model, system, messages, maxTokens 
   }
   if (!res.ok) { const e = new Error(`The AI service answered ${res.status}.`); e.status = res.status; throw e; }
   const data = await res.json();
-  const text = (data.content || []).filter((b) => b && b.type === 'text').map((b) => b.text).join('');
-  return { text, usage: { input: data.usage?.input_tokens ?? 0, output: data.usage?.output_tokens ?? 0 }, model: data.model || model };
+  const blocks = data.content || [];
+  const text = blocks.filter((b) => b && b.type === 'text').map((b) => b.text).join('');
+  const tool = blocks.find((b) => b && b.type === 'tool_use');
+  return { text, toolInput: tool ? tool.input : null, usage: { input: data.usage?.input_tokens ?? 0, output: data.usage?.output_tokens ?? 0 }, model: data.model || model };
 }
