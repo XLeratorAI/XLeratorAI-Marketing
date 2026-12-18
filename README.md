@@ -47,3 +47,15 @@ Visible only when `FARMHAND_MODE` is `test` (a page opened with `?farmhand=1` or
 - **Secrets typed to him** (passwords, keys, card or ID numbers) are caught on the server, never sent to the AI, removed from his history and from the page.
 - **Before turning it `on` for visitors:** the privacy notice must say that what people type to Farmhand is sent to an AI service (Anthropic), and a lawyer should read it. Also give Farmhand a separate Anthropic key with its own spend limit.
 - **Trying it without Cloudflare:** the test bench is not in the repo (it lived in the session's scratch folder). Tests: `node --test "tests/*.test.js"`.
+
+## Farmhand: voice (Phase 1b)
+
+On the new-client form Farmhand can now talk. At the greeting the person picks **Yes, let's talk**, **Type with Farmhand** or **I'll use the form**. A speaker button in his header switches voice on and off at any time, and the corner switch still brings him back or puts him away.
+
+- **How it works.** He speaks with the browser's own voice (`speechSynthesis`) and listens with the browser's own speech recognition (`SpeechRecognition`, or `webkitSpeechRecognition`). What he hears goes through exactly the same path as typing, so the server only ever receives text. No audio is recorded or stored by us; the browser's speech service hears the voice (in Chrome that is a Google service). The panel says so in its footer. **The privacy notice must say this before `FARMHAND_MODE=on`.**
+- **Hands-free loop.** He speaks, then listens automatically; the mic button stops listening and sends what was heard, or starts it again. After two silent listens he waits for a tap. Starting to type stops listening. A page reload needs one tap ("Tap to talk with Farmhand") because browsers do not allow sound before a tap.
+- **No support or no microphone.** Browsers without speech recognition (Firefox) get the typed Farmhand, unchanged. A blocked microphone gives a plain message and typing.
+- **Server.** `/api/farmhand` `chat` takes `voice: true`, which adds `VOICE_NOTE` to the prompt (two short sentences, spoken emails turned into addresses and read back, no lists). The reply tool gained `speak` (what to say aloud when it differs from the text, such as an email read back) and `action: "review"` (only honoured when every required answer is in). `action: "review"` moves to the review page only; it never ticks the agreement or sends.
+- **Character.** His face is the cropped Farmhand art, bigger in voice mode, bobbing while he speaks and ringed in blue while he listens. Lip-sync and a drawn character are a later stage.
+- **Security check.** The session (Turnstile) is now fetched while he asks his first question, so the first spoken answer is not kept waiting.
+- **Not tested with a real microphone in a headless browser.** The bench uses stand-ins for the two speech services (`stubvoice.js` in the session scratch folder). A real try in Chrome is the first real test of the audio.

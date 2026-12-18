@@ -296,3 +296,29 @@ test('a private detail is flagged so the page can drop it, and it is never passe
     assert.ok(sent.includes('removed'));
   } finally { f.restore(); }
 });
+
+test('voice mode adds the spoken-reply rules to the prompt, and typing does not', async () => {
+  const f = fakeNet({ ai: { say: 'ok' } });
+  try {
+    const env = ENV();
+    const session = await begin(env);
+    await call(env, { action: 'chat', session, text: 'hi', form: {}, history: [] });
+    await call(env, { action: 'chat', session, text: 'hi', form: {}, history: [], voice: true });
+    assert.equal(f.calls.anthropic[0].system.includes('TALKING TO YOU OUT LOUD'), false);
+    assert.equal(f.calls.anthropic[1].system.includes('TALKING TO YOU OUT LOUD'), true);
+  } finally { f.restore(); }
+});
+
+test('speak is passed on trimmed, and the review action only counts once every required answer is in', async () => {
+  const full = { yourName: 'Maria Gonzalez', email: 'maria@example.com', appName: 'CrumbList', idea: 'An app so regular customers can pre-order and nothing is forgotten.', audience: 'Local families', privateInfo: 'no' };
+  const f = fakeNet({ ai: (n) => ({ say: 'Shown', speak: 'maria, at, example, dot com', action: 'review' }) });
+  try {
+    const env = ENV();
+    const session = await begin(env);
+    const early = await (await call(env, { action: 'chat', session, text: 'yes', form: {}, history: [], voice: true })).json();
+    assert.equal(early.action, 'none');
+    assert.equal(early.speak, 'maria, at, example, dot com');
+    const done = await (await call(env, { action: 'chat', session, text: 'yes', form: full, history: [], voice: true })).json();
+    assert.equal(done.action, 'review');
+  } finally { f.restore(); }
+});

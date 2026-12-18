@@ -51,6 +51,25 @@
 .fh-chip[aria-checked="true"] .fh-track { background: #3f6b3f; }
 .fh-chip[aria-checked="true"] .fh-track::after { transform: translateX(16px); }
 
+/* Voice: the face, what he is doing, and the mic */
+.fh-spk { display: inline-flex; align-items: center; justify-content: center; }
+.fh-spk.off { opacity: .6; }
+.fh-stage { display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: linear-gradient(180deg, #e8f1e3, #f4f8f1); border-bottom: 1px solid var(--fh-line); }
+.fh-stage[hidden] { display: none; }
+.fh-stagetext { flex: 1; min-width: 0; }
+.fh-status { font-weight: 700; font-size: 14.5px; color: var(--fh-green-deep); }
+.fh-heard { margin-top: 3px; min-height: 18px; font-size: 14px; color: var(--fh-ink); font-style: italic; overflow-wrap: anywhere; }
+.fh-av.big { width: 76px; height: 76px; background-size: 432px auto; background-position: -66px -3px; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--fh-line); transition: box-shadow .2s; }
+.fh.speaking .fh-av.big { box-shadow: 0 0 0 4px rgba(63, 107, 63, .55); animation: fh-talk .55s infinite ease-in-out; }
+.fh.listening .fh-av.big { box-shadow: 0 0 0 4px rgba(31, 123, 255, .65); animation: fh-listen 1.3s infinite ease-in-out; }
+@keyframes fh-talk { 0%, 100% { transform: translateY(0) scale(1); } 22% { transform: translateY(-2px) scale(1.03); } 50% { transform: translateY(0) scale(1.005); } 75% { transform: translateY(-1px) scale(1.02); } }
+@keyframes fh-listen { 0%, 100% { box-shadow: 0 0 0 3px rgba(31, 123, 255, .75); } 50% { box-shadow: 0 0 0 10px rgba(31, 123, 255, .12); } }
+.fh-mic { flex: none; width: 44px; border: 0; border-radius: 12px; background: #fff; color: var(--fh-green-deep); border: 2px solid var(--fh-green); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.fh-mic[hidden] { display: none; }
+.fh-mic.on { background: #1f7bff; border-color: #1f7bff; color: #fff; }
+.fh-mic:focus-visible, .fh-spk:focus-visible { outline: 3px solid #1f7bff; outline-offset: 2px; }
+.fh.fh-voice .fh-head .fh-av { display: none; }
+
 /* A box Farmhand just filled in */
 .fh-flash { animation: fh-flash 2.2s ease-out; border-radius: 10px; }
 @keyframes fh-flash { 0% { background: #dff0d8; box-shadow: 0 0 0 5px #dff0d8; } 100% { background: transparent; box-shadow: 0 0 0 5px transparent; } }
@@ -61,8 +80,11 @@
    beside the form on wide screens, under it on narrow ones. */
 @media (min-width: 1100px) { body.fh-open { padding-right: 400px; } }
 @media (max-width: 1099px) {
+  .fh.fh-voice { height: min(520px, 70vh); }
+  body.fh-open.fh-voice-on { padding-bottom: min(540px, 74vh); }
+  .fh-av.big { width: 56px; height: 56px; background-size: 318px auto; background-position: -48px -2px; }
   .fh { right: 8px; left: 8px; bottom: 8px; width: auto; max-width: none; height: min(430px, 58vh); max-height: none; }
   body.fh-open { padding-bottom: min(450px, 62vh); }
   .fh-chip { right: 12px; bottom: 12px; }
 }
-@media (prefers-reduced-motion: reduce) { .fh-flash, .fh-dots span, .fh-track, .fh-track::after { animation: none; transition: none; } }
+@media (prefers-reduced-motion: reduce) { .fh-flash, .fh-dots span, .fh-track, .fh-track::after, .fh-av.big { animation: none !important; transition: none; } }

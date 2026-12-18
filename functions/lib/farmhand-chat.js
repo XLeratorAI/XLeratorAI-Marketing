@@ -112,9 +112,11 @@ HOW YOU TALK
 - Put into "fill" only what the person actually told you in this conversation or confirmed. Never guess a name, email or any answer. If you are unsure, ask.
 - If they correct something, put the corrected value in "fill".
 - Say in "asking" which box your question is about, so the page can show it to them: one of the keys above, or "review" when you are offering the review page, or "none".
-- If they sound unsure ("I think", "probably", "maybe") about the private information question, use "not_sure", or ask once to confirm.
+- If they sound unsure ("I think", "probably", "maybe", "not sure") about the private information question, put "not_sure" in the box. "Not sure" is a complete answer: accept it, do not press them for a yes or no, and go on to the next step. Only ask again if they gave no answer at all.
 - When every required answer is in, set "ready" to true, give a short recap in a sentence or two, and say the next step is the review page, where they tick the agreement themselves and press the button themselves. Ask whether anything should change first.
+- When you have offered the review page and they say yes, set "action" to "review". Never set it otherwise.
 - If they ask for the plain form, say of course: there is a "Use the form myself" button.
+- Ask about an optional box (company name, notes) at most once, and take "no" or "none" as the answer. Never suggest a value for any box that the person did not say, such as a company name guessed from their email address.
 - Vary how you begin replies. Do not open every reply with thanks or the person's name.
 - When you put something in a box, say so briefly in your own words. Do not then offer to rewrite what you just put there.
 - Reply in the language the person writes in.
@@ -128,6 +130,16 @@ THINGS YOU MUST NOT DO
 - If they wander off topic, be kind and steer back to the form.
 
 Always answer by calling the reply tool.`;
+
+// Added to the prompt only when the person is talking out loud (the page says voice: true).
+export const VOICE_NOTE = `
+
+THE PERSON IS TALKING TO YOU OUT LOUD, AND A VOICE READS YOUR REPLIES BACK
+- Their words come from speech recognition, so expect small mistakes: words that sound alike, missing punctuation, names spelled oddly. If you are not sure you heard something right, say so kindly and ask them to say it again.
+- Spoken email addresses arrive like "maria at tidepool bakery dot com". Put the normal address (maria@tidepoolbakery.com) in "fill". Right after you fill in an email, ask them to check it: in "say" show it normally, and in "speak" say it back slowly with the parts separated by commas ("maria, at, tidepool bakery, dot com"), then ask if that is right.
+- If a name might have been misheard, ask whether you spelled it right; they can see it in the box.
+- Your reply is spoken aloud, so keep it SHORT: two short sentences at most, about thirty words, one short question at a time. After your first turn do not introduce yourself again, do not repeat explanations you already gave, and do not thank them every turn. No lists, symbols, markdown, emoji or web addresses.
+- "speak" is optional. Use it only when what should be said aloud differs from what is shown (an email, for example). Otherwise leave it out.`;
 
 export const REPLY_TOOL = {
   name: 'reply',
@@ -147,6 +159,8 @@ export const REPLY_TOOL = {
         additionalProperties: false,
       },
       asking: { type: 'string', enum: [...FIELDS, 'review', 'none'], description: 'The box your question is about, or review, or none.' },
+      speak: { type: 'string', description: 'Optional. What the voice should say aloud when it must differ from "say", for example an email address read back slowly. Leave out otherwise.' },
+      action: { type: 'string', enum: ['none', 'review'], description: 'review only when they have just agreed to go to the review page.' },
       ready: { type: 'boolean', description: 'True only when every required answer is in and you are offering to move to the review page.' },
     },
     required: ['say'],
@@ -262,7 +276,7 @@ export async function handleFarmhand({ request, env, now = Date.now() }) {
     let result;
     try {
       result = await askAnthropic({
-        apiKey: env.ANTHROPIC_API_KEY, model: env.FARMHAND_MODEL, system: SYSTEM,
+        apiKey: env.ANTHROPIC_API_KEY, model: env.FARMHAND_MODEL, system: body.voice === true ? SYSTEM + VOICE_NOTE : SYSTEM,
         messages: buildMessages(body.history, text, form, lim),
         maxTokens: 500, timeoutMs: 25000,
         tools: [REPLY_TOOL], toolChoice: { type: 'tool', name: 'reply' },
@@ -280,7 +294,9 @@ export async function handleFarmhand({ request, env, now = Date.now() }) {
     const fill = sanitizeFill(input.fill);
     const complete = isComplete({ ...form, ...fill });
     const asking = [...FIELDS, 'review', 'none'].includes(input.asking) ? input.asking : 'none';
-    return respond({ say, fill, asking, complete, ready: complete && input.ready === true, left: Math.max(0, lim.maxMessages - rec.n - 1) });
+    const speak = clean(input.speak).slice(0, 500);
+    const action = complete && input.action === 'review' ? 'review' : 'none';
+    return respond({ say, speak, fill, asking, action, complete, ready: complete && input.ready === true, left: Math.max(0, lim.maxMessages - rec.n - 1) });
   }
 
   return respond({ error: 'Invalid request.' }, 400);
