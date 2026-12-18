@@ -45,7 +45,7 @@
   var ICON_MIC = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.9V20H9.5a1 1 0 1 0 0 2h5a1 1 0 1 0 0-2H13v-2.6a6 6 0 0 0 5-5.9Z"/></svg>';
   var ICON_SPK = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Zm-2.5-8.2v2.1a7 7 0 0 1 0 12.2v2.1a9 9 0 0 0 0-16.4Z"/></svg>';
   var mode = 'off', store = null, panel = null, chip = null, log = null, input = null, sendBtn = null, btns = null;
-  var stage = null, status = null, heardEl = null, mic = null, spk = null;
+  var stage = null, status = null, heardEl = null, mic = null, spk = null, scene = null, avatar = null, avatarLoading = false;
   var state = { choice: null, voice: false, msgs: [], session: '', exp: 0, busy: false, resting: false, reviewOffered: false };
 
   function $(id) { return document.getElementById(id); }
@@ -87,7 +87,7 @@
     panel.appendChild(head);
 
     stage = mk('div', 'fh-stage'); stage.hidden = true;
-    stage.appendChild(mk('span', 'fh-av big'));
+    scene = mk('div', 'fh-scene'); scene.setAttribute('aria-hidden', 'true'); stage.appendChild(scene);
     var stext = mk('div', 'fh-stagetext'); status = mk('div', 'fh-status'); status.setAttribute('aria-live', 'polite'); heardEl = mk('div', 'fh-heard');
     stext.appendChild(status); stext.appendChild(heardEl); stage.appendChild(stext);
     panel.appendChild(stage);
@@ -305,7 +305,7 @@
   function offerReview() { state.reviewOffered = true; save(); setButtons(reviewButtons()); }
 
   // ---------- voice: he speaks, and he listens ----------
-  var vs = { speaking: false, listening: false, rec: null, queue: 0, epoch: 0, idle: [], empties: 0, blocked: false, chosen: null };
+  var vs = { greeted: false, speaking: false, listening: false, rec: null, queue: 0, epoch: 0, idle: [], empties: 0, blocked: false, chosen: null };
 
   function pickVoice() {
     var list = TTS ? TTS.getVoices() : []; if (!list.length) return null;
@@ -323,12 +323,28 @@
     });
     vs.chosen = best; return best;
   }
+  // The cartoon face: a small separate file, fetched only when someone turns the voice on.
+  function ensureAvatar() {
+    if (avatar || avatarLoading || !scene) return;
+    var make = function () { try { avatar = window.FarmhandAvatar.create(scene); syncAvatar(); } catch (_) { avatar = null; } };
+    if (window.FarmhandAvatar) return make();
+    avatarLoading = true;
+    var sc = mk('script'); sc.src = '/farmhand/farmhand-avatar.js'; sc.async = true;
+    sc.onload = function () { avatarLoading = false; make(); }; sc.onerror = function () { avatarLoading = false; };
+    document.head.appendChild(sc);
+  }
+  function syncAvatar() {
+    if (!avatar) return;
+    avatar.mood(vs.speaking ? 'talk' : vs.listening ? 'listen' : state.busy ? 'think' : 'idle');
+    if (!vs.speaking) avatar.endSay();
+  }
   function setSpeaking(b) { vs.speaking = b; if (panel) panel.classList.toggle('speaking', b); updateStatus(); }
   function whenQuiet(fn) { if (!vs.speaking && vs.queue === 0) fn(); else vs.idle.push(fn); }
   function flushIdle() { var l = vs.idle; vs.idle = []; l.forEach(function (f) { try { f(); } catch (_) {} }); }
   function stopSpeaking() {
     vs.epoch++; vs.queue = 0; vs.idle = [];
     if (TTS) { try { TTS.cancel(); } catch (_) {} }
+    if (avatar) avatar.endSay();
     if (vs.speaking) setSpeaking(false);
   }
   function speak(text) {
@@ -342,7 +358,8 @@
       u.rate = 0.98; u.pitch = 1;
       var done = false, t = null;
       var fin = function () { if (done || ep !== vs.epoch) return; done = true; clearTimeout(t); vs.queue = Math.max(0, vs.queue - 1); if (vs.queue === 0) { setSpeaking(false); flushIdle(); } };
-      u.onstart = function () { if (ep === vs.epoch) setSpeaking(true); };
+      u.onstart = function () { if (ep !== vs.epoch) return; setSpeaking(true); if (avatar) { avatar.say(c); if (!vs.greeted) { vs.greeted = true; avatar.wave(2.6); } } };
+      u.onboundary = function (ev) { if (ep === vs.epoch && avatar) avatar.boundary(ev.charIndex); };
       u.onend = fin; u.onerror = fin;
       vs.queue++;
       t = setTimeout(fin, Math.max(7000, c.length * 130));   // never wait forever on a voice that does not report back
@@ -361,13 +378,14 @@
     else if (vs.blocked) t = 'I can’t hear you right now. Tap the mic to try again, or type.';
     else t = 'Tap the mic when you’re ready to talk.';
     status.textContent = t;
-    panel.classList.toggle('listening', vs.listening);
+    panel.classList.toggle('listening', vs.listening); syncAvatar();
     if (mic) { mic.classList.toggle('on', vs.listening); mic.setAttribute('aria-pressed', String(vs.listening)); mic.setAttribute('aria-label', vs.listening ? 'Stop listening and send' : 'Talk to Farmhand'); }
   }
   function applyVoiceUI() {
     var on = !!state.voice && canListen;
     panel.classList.toggle('fh-voice', on); document.body.classList.toggle('fh-voice-on', on && !panel.hidden);
     stage.hidden = !on; if (mic) mic.hidden = !on;
+    if (on) ensureAvatar();
     if (spk) { spk.setAttribute('aria-pressed', String(on)); spk.setAttribute('aria-label', on ? 'Turn Farmhand’s voice off and type instead' : 'Talk with Farmhand out loud'); spk.title = spk.getAttribute('aria-label'); spk.classList.toggle('off', !on); }
     updateStatus();
   }

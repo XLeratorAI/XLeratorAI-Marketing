@@ -59,3 +59,7 @@ On the new-client form Farmhand can now talk. At the greeting the person picks *
 - **Character.** His face is the cropped Farmhand art, bigger in voice mode, bobbing while he speaks and ringed in blue while he listens. Lip-sync and a drawn character are a later stage.
 - **Security check.** The session (Turnstile) is now fetched while he asks his first question, so the first spoken answer is not kept waiting.
 - **Not tested with a real microphone in a headless browser.** The bench uses stand-ins for the two speech services (`stubvoice.js` in the session scratch folder). A real try in Chrome is the first real test of the audio.
+
+### Farmhand: the cartoon face
+
+When the voice is on, the panel shows an animated cartoon Farmhand (`farmhand/farmhand-avatar.js`, about 18 KB of hand-drawn vector art, fetched only when someone turns the voice on; it replaces the old photo with a pulsing ring). He blinks, glances, breathes, sways, waves hello, tilts his head to listen and looks up while thinking. His mouth follows the words he is saying: the browser's voice gives us no sound to measure, so the mouth is driven from the spoken text (vowel and consonant shapes) and re-synced at each word the browser reports. It does no work while hidden, and `prefers-reduced-motion` turns off the swaying and waving. The source drawing and the recorded-voice test page live in the Patch Automation `Farmhand-Comes-Alive\Talking-Test` folder; edit the drawing there and regenerate.
